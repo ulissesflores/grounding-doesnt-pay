@@ -7,7 +7,10 @@ scoring and the post-hoc analysis with ``domain_blind.fold_accents`` on
 (``code/pilot_config_accentfold.json``) and writes the results next to, never over, the
 frozen files, into ``data/amendment-2026-12-22/``.
 
-Usage: python scripts/amend_accent_fold.py [--multilingual]
+Usage: python scripts/amend_accent_fold.py [--multilingual] [--minstop]
+
+``--minstop`` re-runs the minimal-stopword ablation of ``scripts/rescore_robustness.py`` with
+accent folding on (same stop list, ``strip_source_vocabulary`` off).
 """
 
 from __future__ import annotations
@@ -52,6 +55,18 @@ def main() -> int:
         cfg["scoring"]["embedding"]["primary_model"] = MULTILINGUAL
         res = sp.score(records, cfg)
         (OUT / "rescore_multilingual_accentfold.json").write_text(
+            json.dumps(res, ensure_ascii=False, indent=2, default=float), encoding="utf-8"
+        )
+    if "--minstop" in sys.argv:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import rescore_robustness as rr  # noqa: E402
+
+        cfg = pc.load_config(str(ROOT / "code" / "pilot_config_accentfold.json"))
+        db = cfg["scoring"]["embedding"]["domain_blind"]
+        db["strip_source_vocabulary"] = False
+        db["extra_stopwords"] = sorted(rr.minimal_stopset(records))
+        res = sp.score(records, cfg)
+        (OUT / "rescore_minstop_accentfold.json").write_text(
             json.dumps(res, ensure_ascii=False, indent=2, default=float), encoding="utf-8"
         )
     return 0

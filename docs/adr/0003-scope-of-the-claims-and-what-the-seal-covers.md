@@ -83,4 +83,4 @@ paper and the landing page say more than the frozen files support:
 
 ## Update 2026-12-22
 
-The accent-folding issue of the domain-blind filter is recorded in `ERRATA.md`, with a dated re-score in `data/amendment-2026-12-22/` that leaves the frozen scores untouched. The seal of run `20260719T201522Z` still verifies; run `20261222T205020Z` adds the amendment files.
+The accent-folding issue of the domain-blind filter is recorded in `ERRATA.md`, with a dated re-score in `data/amendment-2026-12-22/` that leaves the frozen scores untouched. The original checksums of run `20260719T201522Z` are preserved for verification against its original files. Run `20261222T205020Z` adds the amendment files, and run `20261222T212948Z` adds the minimal-stopword re-score. The accompanying corrections to `ERRATA.md` and the README are outside the seal.
