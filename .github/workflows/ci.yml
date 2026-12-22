@@ -30,6 +30,8 @@ jobs:
         run: python tests/test_paper_numbers.py
       - name: Regenerate figures from the locked scores
         run: python scripts/make_figures.py
+      - name: Check the numbers drawn in the README pictures
+        run: python assets/brand/test_brand_numbers.py
 
   lint:
     name: ruff

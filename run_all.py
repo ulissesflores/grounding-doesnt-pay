@@ -6,7 +6,7 @@ published artifact is internally consistent and untampered.
 
     python run_all.py
 
-Opt-in (heavy, needs sentence-transformers + hdbscan + sklearn): re-embed and
+Opt-in (heavy, needs sentence-transformers + scikit-learn): re-embed and
 re-cluster the frozen generation to reproduce pilot_scores.json and the encoder
 robustness re-scores. This is the reproducible-derivation seal in action.
 

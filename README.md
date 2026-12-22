@@ -1,12 +1,11 @@
 <div align="center">
 
-# Grounding Doesn't Pay
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
+  <img alt="In this pilot a domain spec in the prompt yields the fewest clusters per input token: 1.263 against 5.263 for repeated sampling and 7.601 for style personas." src="assets/brand/banner-en-light.svg" width="100%">
+</picture>
 
-### A token-matched negative result on creative diversity
-
-Grounding a language model in a real, in-context **domain specification** buys more
-creative diversity *per idea* — but never *per token*.<br>
-A pre-registered, judge-free, budget-matched pilot behind that negative result.
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 [![code license: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![paper license: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20figures-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -16,113 +15,112 @@ A pre-registered, judge-free, budget-matched pilot behind that negative result.
 
 </div>
 
-> **In one line —** grounding helps; it just doesn't pay.
+> [!IMPORTANT]
+> **Finding.** In a frozen pilot (one model, two creative queries, 180 ideas per arm), putting a domain specification in the prompt cost **6.8x** the input tokens of plain repeated sampling and bought **1.63x** the clusters with the English encoder (161 against 99). Per 1k input tokens that is **1.263** clusters, against **5.263** for repeated sampling and **7.601** for a style persona. Grounding adds clusters; it does not pay for them.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
+  <img alt="6.8x input tokens; 1.63x clusters with the English encoder, 161 against 99, ceiling 1.8x; 1.263 clusters per 1k input tokens for C7, last of three arms; 5.425, the best case for C7 with an unlimited cache at a 0.10x read price (English encoder), still below C2's 7.601." src="assets/brand/cards-en-light.svg" width="100%">
+</picture>
 
-## TL;DR
+Paper: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (English, the only edition so far), *Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity*. Cite the DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129).
 
-Three ways to induce diversity at the generation stage — same model, same
-temperature, same idea count, over two creative queries — measured as the number
-of distinct domain-blind embedding clusters (tokens-matched, agglomerative):
+## What this contributes
 
-| Arm | Input tokens | Clusters | **Clusters / 1k input tok** |
-|---|---:|---:|---:|
-| C1 — repeated sampling | 18,810 | 99 | **5.263** |
-| C2 — style-persona (no substrate) | 19,076 | 145 | **7.601** |
-| C7 — in-context domain spec | 127,470 | 161 | **1.263** &nbsp;← last |
+1. **A per-token accounting of an in-context domain specification.** The three arms get the same number of ideas, so the cost difference is visible: C7 reads 127,470 input tokens, C1 reads 18,810.
+2. **Two clustering algorithms and two encoders, reported side by side.** The order of the arms changes with the algorithm; the position of C7 against repeated sampling does not.
+3. **A package anyone can check offline.** The 180 generation records are sealed with SHA-256; the paper numbers are checked against the frozen scores and the figures redrawn in a few seconds, and the scores themselves can be re-derived with the heavier Track 2.
 
-The grounded spec (C7) produces the most clusters *per idea*, yet the **fewest per
-token** — its 6.8× input-token cost dwarfs its 1.63× cluster gain (ceiling 1.8×).
-Grounding helps; it just doesn't pay.
+## At a glance
 
-<div align="center">
+| | |
+|---|---|
+| Question | Does an in-context domain specification buy creative diversity per input token? |
+| Arms | **C1** repeated sampling of a generic prompt; **C2** a style persona with no domain knowledge; **C7-proxy** a full domain specification (domain, mode, persona) in the context |
+| Model and data | Grok-4.20 (non-reasoning), temperature 0.9, two creative queries, 90 ideas per arm and query, 180 per arm; total logged cost US$ 0.26 |
+| Score | Distinct embedding clusters (agglomerative and HDBSCAN) of the ideas, which are in Portuguese: an English MiniLM encoder, with a multilingual encoder as a check; no human or model judge, and no measure of quality or novelty |
+| Decisive view | Clusters per 1k input tokens at equal idea counts |
+| Result | C7 is below repeated sampling in all 12 uncached comparisons (4 scorings x 3 budget units), never first, last in 11 |
 
-![Tokens-matched diversity by arm, under both pre-registered clustering algorithms](output/figures/fig1_clusters_per_1k.png)
+## See it
 
-</div>
-
----
-
-## Install
-
-```bash
-pip install -r requirements.txt          # Track 1: verify + figures (light)
-pip install -r requirements-full.txt     # Track 2: re-derive the scores (heavier)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
+  <img alt="Terminal: the integrity check prints CHAIN INTACT and the number tests print 16/16 passed." src="assets/demo/verify-light.gif" width="100%">
+</picture>
 
 ## Quick start
 
 ```bash
-python run_all.py
+pip install -r requirements.txt          # matplotlib, for the figures
+python run_all.py                        # seal, paper numbers, figures
 ```
 
-Expected output:
+The last lines of the seal check, then the tests:
 
-```
-=== scripts/verify_chain.py
-[PASS] artifact_root matches
-[PASS] generation: 180 records re-verified (hash ties to content)
+```text
 CHAIN INTACT
-=== tests/test_paper_numbers.py
+...
 16/16 passed
-=== scripts/make_figures.py
-wrote output/figures/fig1_clusters_per_1k.png, fig2_caching_breakeven.png
 ```
 
-`run_all.py` verifies the integrity chain, checks every headline number in the
-paper against the frozen data, and regenerates the figures. Add `--with-rescore`
-(needs `requirements-full.txt`) to re-embed and re-cluster the 180 frozen records
-and reproduce the scores from scratch.
+`run_all.py` verifies the integrity chain, asserts every paper number in `tests/test_paper_numbers.py` against the frozen data, and redraws the two paper figures (their bytes differ across matplotlib versions; they sit outside the seal). Track 2 re-embeds and re-clusters the frozen records and needs the heavy dependencies: `pip install -r requirements.txt -r requirements-full.txt` and `python run_all.py --with-rescore`. It compares the baseline cluster counts only; it is not a bit-for-bit check. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Results
 
-The full argument, tables, and caveats are in the paper
-([`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf)). In one paragraph:
-on the pre-registered tokens-matched view, grounding is never the efficient
-frontier under **either** clustering algorithm or **either** embedding encoder;
-it loses to plain repeated sampling per token in every budget unit (input tokens,
-total tokens, USD) and under any prompt-caching regime constructible from these
-tokens. It *does* add real per-proposal diversity over repeated sampling (+0.19 to
-+0.26 clusters/idea) — a gain that is itself algorithm-scoped (it reverses under
-HDBSCAN). Single model family (Grok-4.20), two creative queries.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
+  <img alt="Clusters per 1k input tokens by arm, agglomerative clustering: C1 5.263, C2 7.601, C7 1.263. HDBSCAN: C1 0.585, C2 0.105, C7 0.071; C7 is last again." src="assets/brand/chart-en-light.svg" width="100%">
+</picture>
 
-## Repository layout
+| Arm | Input tokens | Clusters (agglomerative / HDBSCAN) | Clusters per idea (agglomerative) | Clusters per 1k input tokens (agglomerative / HDBSCAN) |
+|---|---:|---:|---:|---:|
+| C1 repeated sampling | 18,810 | 99 / 11 | 0.550 | 5.263 / 0.585 |
+| C2 style persona | 19,076 | 145 / 2 | 0.806 | 7.601 / 0.105 |
+| C7-proxy domain spec | 127,470 | 161 / 9 | 0.894 | 1.263 / 0.071 |
 
-| Path | Contents |
-|---|---|
-| [`data/`](data) | Frozen pilot: `pilot_gen_full.jsonl` (180 records, SHA-256 each), `pilot_scores.json`, `pilot_posthoc.json`, `PREREGISTRATION.md`, `robustness/`. |
-| [`code/`](code) | The harness: `score_pilot.py` (pre-registered scoring), `posthoc_analysis.py`, `pilot_common.py`, `pilot_config.json`, and `run_pilot_c1c7.py` (generation — frozen evidence, not runnable here). |
-| [`scripts/`](scripts) | `make_figures.py`, `rescore_robustness.py`, and the provenance chain (`build_chain.py`, `verify_chain.py`, `hash_utils.py`). |
-| [`tests/`](tests) | `test_paper_numbers.py` — every paper number ↔ the frozen data (stdlib only). |
-| [`docs/paper/`](docs/paper) | The published paper (`.pdf`, `.docx`). |
+What the frozen data support, each point asserted in `tests/test_paper_numbers.py` or `assets/brand/test_brand_numbers.py`:
 
-## Integrity
-
-The replication artifacts are sealed with a Merkle tree + hash chain;
-`python scripts/verify_chain.py` recomputes it and exits non-zero if a single
-byte changed. Two seals, kept honestly distinct: the **generation** records are
-frozen evidence (an LLM at temperature 0.9 is not bit-reproducible — the chain
-proves they were not altered, not that they regenerate); the **scores** are
-reproducible from that frozen generation. See [`PROVENANCE.md`](PROVENANCE.md).
+- **Per token, C7 loses to repeated sampling in every comparison.** Four scorings (two algorithms, two encoders) by three budget units (input tokens, total tokens, US$): C7 is below C1 in 12 of 12 and never first. It is last of the three arms in 11; the exception is HDBSCAN with the English encoder per US$, where C7 (50.6 clusters per US$) is just above C2 (49.5), and C2 has only 2 clusters there.
+- **Per idea, the gain is real but narrow.** On the agglomerative view with the English encoder C7 has 161 clusters over 180 ideas against 99 for C1: +0.344 per idea, and the ceiling that 180 ideas set over C1's 99 clusters is 1.8x (the multilingual encoder gives 141 against 66, 2.14x, and a ceiling of 2.73x; the 6.8x token ratio is larger than both). The paper reports bootstrap means of +0.19 (interval 0.13 to 0.26) and +0.26 with the multilingual encoder; resampling lowers a distinct-cluster count, so those means, and the per-token deficit of -2.89 against the observed -4.00, sit closer to zero than the counts do, and their intervals do not contain the observed differences. Read the direction, not the width. The gain reverses under HDBSCAN (9 clusters against 11), and against the style persona C2 the difference is +0.045 with an interval that includes zero.
+- **Caching narrows the gap, but C7 never reaches the style persona.** With a spec cached once (written at 1.25x, read back at 0.10x), C7 stays below C2 at any number of reuses under both encoders (best case 5.425 against 7.601 with the English encoder). Against repeated sampling it depends on the encoder and the read price. English encoder, the paper's calculation: C7 overtakes C1 only after about 137 identical reuses at a 0.10x read price (limit 5.425 against 5.263), and never at the 0.16x rate listed for the model (limit 4.448). Multilingual encoder: after about 12 reuses at 0.10x and about 30 at 0.16x. In the pilot, the 60 calls of C7 drew on 53 source identities, so a spec was used 1.1 times on average. These figures are illustrative, derived from the logged tokens, not from a bill. The paper's abstract words this as "any caching regime"; its section 5 gives the English-encoder exceptions, and this page gives both.
 
 ## What is and isn't claimed
 
-- **Claimed** — grounded in-context specs are never the token-efficient frontier:
-  invariant across both clustering algorithms, both embedding encoders, all three
-  budget units, and any prompt-caching regime constructible from these tokens.
-  Grounding *does* add per-proposal diversity over repeated sampling (+0.19 to
-  +0.26 clusters/idea); it just never pays for it.
-- **Scoped** — *which* cheap arm is the frontier is algorithm-dependent (style-persona
-  under agglomerative, repeated sampling under HDBSCAN); the proposals-vs-tokens
-  sign-flip lives on the agglomerative view and reverses under HDBSCAN. Both
-  disclosed in the paper, not tuned away.
-- **Not claimed** — that grounding is useless on any metric, that targeted retrieval
-  would fail (untested), or that the result generalizes beyond Grok-4.20.
+- **Claimed.** In this pilot, at equal idea counts, the domain specification yields fewer clusters per uncached input token than repeated sampling, under both algorithms and both encoders and in all three budget units. It does yield more clusters per idea on the agglomerative view, and with a heavily reused cache it can overtake repeated sampling per token, though never the style persona.
+- **Scoped.** *Which* cheap arm comes first depends on the algorithm (C2 under agglomerative, C1 under HDBSCAN). The registration asked for an ordering of the arms that holds under both algorithms; that criterion failed (`ordering.invariant` is `false` in `data/pilot_scores.json`). What survives is the narrower statement above.
+- **"Token-matched" means normalised.** The arms have equal idea counts and unequal input budgets; nobody gave C1 the extra samples that C7's 127,470 tokens would buy. The result is a yield per token, not an equal-budget experiment.
+- **The treatment is a bundle.** C7-proxy changes the domain text, the prompt length, the mode and the persona together, and draws on 53 distinct source identities against 39 for C2 and 1 for C1. The ten domains are all building and design fields (architecture, civil and structural engineering, urbanism, interiors, landscaping, acoustics, lighting and ventilation, facades). It does not isolate "grounding", and it is an in-context proxy, not retrieval. Targeted retrieval was not tested.
+- **Not claimed.** That grounding is useless on any metric; that the result holds beyond Grok-4.20, two creative queries and one specification framework; that a cluster count measures creativity or quality (no human or novelty anchor); that the scores are free of the encoder and thresholds, which change the order of the arms and the cosine-distance ranking.
+
+## Integrity
+
+The seal is a SHA-256 Merkle tree and hash chain over five stages (code, registration, generation, scores, paper). `python scripts/verify_chain.py` recomputes it from the files on disk and exits non-zero if one byte changed. The generation stage is frozen evidence: an LLM at temperature 0.9 is not bit-reproducible, so the seal shows the 180 records were not altered, not that they regenerate. The scores are what can be re-derived.
+
+The seal does **not** cover the README, `REPRODUCIBILITY.md`, the figures, the citation metadata or `runs/`, and it cannot show when the registration text was written: `data/PREREGISTRATION.md` is the working copy of the registered design, and it also holds the execution notes, the verdict and the amendment of 2026-07-08. This repository has no independent timestamp of the earlier version, so read "pre-registered" as the author's record. The registration states 90 ideas per arm; the run has 90 per arm and query, 180 per arm. Details: [`PROVENANCE.md`](PROVENANCE.md), [`docs/adr/0003-scope-of-the-claims-and-what-the-seal-covers.md`](docs/adr/0003-scope-of-the-claims-and-what-the-seal-covers.md).
+
+## Repository layout
+
+```text
+data/           frozen pilot: records, scores, post hoc, registration, robustness re-scores
+code/           the harness (generation script is evidence of method, not runnable here)
+scripts/        figures, re-scoring, and the seal (build_chain.py, verify_chain.py)
+tests/          every paper number against the frozen data (standard library only)
+assets/brand/   README pictures, drawn from data/pilot_scores.json, and their tests
+assets/demo/    the terminal recordings (vhs tapes and GIFs)
+docs/paper/     the published paper (PDF and DOCX)
+docs/adr/       decisions
+runs/           the sealed run record
+```
 
 ## Author
 
-**Carlos Ulisses Flores** — Codex Hash Research Laboratory
+**Carlos Ulisses Flores**, Codex Hash Research Laboratory
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lab-lockup-dark.png">
+  <img alt="Codex Hash Research Laboratory" src="assets/brand/lab-lockup-light.png" width="300">
+</picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com)
@@ -130,10 +128,7 @@ reproducible from that frozen generation. See [`PROVENANCE.md`](PROVENANCE.md).
 
 ## Citation
 
-Cite the project's Zenodo DOI —
-[`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129), the concept
-(all-versions) DOI that always resolves to the latest release (see
-[`CITATION.cff`](CITATION.cff)):
+Cite the concept DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129), which always resolves to the latest version (see [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @misc{flores2026grounding,
@@ -149,6 +144,4 @@ Cite the project's Zenodo DOI —
 
 ## License
 
-Dual-licensed: source code under **Apache-2.0** ([`LICENSE`](LICENSE)); paper text
-and figures under **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)).
-See [`NOTICE`](NOTICE).
+Source code under **Apache-2.0** ([`LICENSE`](LICENSE)); paper text and figures under **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). See [`NOTICE`](NOTICE). The laboratory mark is not covered by either license.
