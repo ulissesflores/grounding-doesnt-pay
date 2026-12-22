@@ -80,3 +80,7 @@ paper and the landing page say more than the frozen files support:
 - The next version corrects the abstract, restates the intervals (resampling at the call level, clustering refit in each
   replicate), renames the finding, publishes the registration and the amendment as separate, timestamped documents, and
   extends Track 2 to compare every reported analysis.
+
+## Update 2026-12-22
+
+The accent-folding issue of the domain-blind filter is recorded in `ERRATA.md`, with a dated re-score in `data/amendment-2026-12-22/` that leaves the frozen scores untouched. The seal of run `20260719T201522Z` still verifies; run `20261222T205020Z` adds the amendment files.

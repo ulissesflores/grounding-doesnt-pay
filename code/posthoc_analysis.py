@@ -74,7 +74,8 @@ def build_arm_labels(records: list[dict], cfg: dict) -> dict:
             per_arm[arm]["labels"] = {"hdbscan": np.zeros(0, int),
                                       "agglomerative": np.zeros(0, int)}
             continue
-        cleaned = [sp.domain_blind(t, stopset, db.get("lowercase", True)) or t.lower()
+        cleaned = [sp.domain_blind(
+            t, stopset, db.get("lowercase", True), db.get("fold_accents", False)) or t.lower()
                    for t in texts]
         emb, _, _ = sp.embed_corpus(cleaned, cfg)
         dist = sp.cosine_distance_matrix(emb)
@@ -126,6 +127,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Post-hoc exploratory analysis")
     ap.add_argument("--in", dest="infile", default="results/pilot_gen_full.jsonl")
     ap.add_argument("--config", default=str(pc.CONFIG_PATH))
+    ap.add_argument("--out", default=str(pc.RESULTS_DIR / "pilot_posthoc.json"))
     args = ap.parse_args()
 
     cfg = pc.load_config(args.config)
@@ -187,7 +189,7 @@ def main() -> int:
         out["C2_vs_C1"][unit] = boot_diff_ci(pa_full, "C2", "C1", "agglomerative",
                                              denom, rng3, resamples, level)
 
-    out_path = pc.RESULTS_DIR / "pilot_posthoc.json"
+    out_path = Path(args.out)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Console summary

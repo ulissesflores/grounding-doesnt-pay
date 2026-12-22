@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "scored_at": "2026-12-22T20:44:36.037652+00:00",
+    "n_records": 180,
+    "embedding_backend": "sentence-transformers",
+    "embedding_detail": "sentence-transformers/all-MiniLM-L6-v2",
+    "domain_blind_stopwords": [
+      "absurdista",
+      "acustica",
+      "alquimista",
+      "anarquista",
+      "area",
+      "arquiteto",
+      "arquitetonica",
+      "arquitetura",
+      "artista",
+      "aventureiro",
+      "biomimetica",
+      "biomimetico",
+      "burocrata",
+      "campo",
+      "caos",
+      "cartografo",
+      "cetico",
+      "cientista",
+      "civil",
+      "comediante",
+      "construcao",
+      "contrabandista",
+      "design",
+      "dominio",
+      "economista",
+      "engenharia",
+      "engenheiro",
+      "estrategista",
+      "estrutural",
+      "fachadas",
+      "filosofo",
+      "generic",
+      "guardiao",
+      "hacker",
+      "humano",
+      "iconoclasta",
+      "ideias",
+      "iluminacao",
+      "improvavel",
+      "improvisador",
+      "incisus",
+      "individualista",
+      "interiores",
+      "maximalista",
+      "minimalista",
+      "modo",
+      "mutator",
+      "natural",
+      "nomade",
+      "nostalgico",
+      "ordem",
+      "otimista",
+      "paisagismo",
+      "perfeccionista",
+      "persona",
+      "pessimista",
+      "poeta",
+      "pragmatico",
+      "provocador",
+      "purista",
+      "radical",
+      "realista",
+      "rebelde",
+      "romantico",
+      "sem",
+      "silenus",
+      "spec",
+      "style",
+      "substrato",
+      "sustentavel",
+      "theoros",
+      "tradicionalista",
+      "urbanismo",
+      "utilitarista",
+      "vates",
+      "ventilacao",
+      "visionario"
+    ],
+    "clustering": {
+      "algorithms": [
+        "hdbscan",
+        "agglomerative"
+      ],
+      "hdbscan_min_cluster_size": 3,
+      "agglomerative_metric": "cosine",
+      "agglomerative_linkage": "average",
+      "agglomerative_distance_threshold": 0.35,
+      "per_arm": true,
+      "validity_rule": "ordenacao dos bracos deve ser invariante entre os dois algoritmos"
+    },
+    "bootstrap_resamples": 10000
+  },
+  "arms": [
+    "C1",
+    "C2",
+    "C7-proxy"
+  ],
+  "metrics": {
+    "C1": {
+      "n_ideas": 180,
+      "raw_ideas": 180,
+      "input_tokens": 18810,
+      "n_source_identities": 1,
+      "clusters": {
+        "hdbscan": 11,
+        "agglomerative": 99
+      },
+      "clusters_per_idea": {
+        "hdbscan": 0.06111111111111111,
+        "agglomerative": 0.55
+      },
+      "clusters_per_1k_input_tokens": {
+        "hdbscan": 0.584795321637427,
+        "agglomerative": 5.2631578947368425
+      },
+      "mean_pairwise_cosine_distance": 0.6054571541934496,
+      "fluency_n_ideas": 180,
+      "rho": null
+    },
+    "C2": {
+      "n_ideas": 180,
+      "raw_ideas": 180,
+      "input_tokens": 19076,
+      "n_source_identities": 39,
+      "clusters": {
+        "hdbscan": 2,
+        "agglomerative": 149
+      },
+      "clusters_per_idea": {
+        "hdbscan": 0.011111111111111112,
+        "agglomerative": 0.8277777777777777
+      },
+      "clusters_per_1k_input_tokens": {
+        "hdbscan": 0.10484378276368211,
+        "agglomerative": 7.8108618158943175
+      },
+      "mean_pairwise_cosine_distance": 0.5914915193018674,
+      "fluency_n_ideas": 180,
+      "rho": -0.014383178809614924
+    },
+    "C7-proxy": {
+      "n_ideas": 180,
+      "raw_ideas": 180,
+      "input_tokens": 127470,
+      "n_source_identities": 53,
+      "clusters": {
+        "hdbscan": 13,
+        "agglomerative": 166
+      },
+      "clusters_per_idea": {
+        "hdbscan": 0.07222222222222222,
+        "agglomerative": 0.9222222222222223
+      },
+      "clusters_per_1k_input_tokens": {
+        "hdbscan": 0.10198478073272142,
+        "agglomerative": 1.3022672001255198
+      },
+      "mean_pairwise_cosine_distance": 0.6843189581091952,
+      "fluency_n_ideas": 180,
+      "rho": -0.016127029183953503
+    }
+  },
+  "ordering": {
+    "hdbscan": [
+      "C7-proxy",
+      "C1",
+      "C2"
+    ],
+    "agglomerative": [
+      "C7-proxy",
+      "C2",
+      "C1"
+    ],
+    "invariant": false
+  },
+  "bootstrap_diff": {
+    "C7-proxy_vs_C1": {
+      "hdbscan": {
+        "proposals_matched": {
+          "mean_diff": 0.01012555555555555,
+          "ci_low": 0.0,
+          "ci_high": 0.016666666666666663
+        },
+        "tokens_matched": {
+          "mean_diff": -0.4799604547788022,
+          "ci_low": -0.49065552403799184,
+          "ci_high": -0.4296473298467576
+        }
+      },
+      "agglomerative": {
+        "proposals_matched": {
+          "mean_diff": 0.20742,
+          "ci_low": 0.1444444444444445,
+          "ci_high": 0.2666666666666667
+        },
+        "tokens_matched": {
+          "mean_diff": -2.872463240873889,
+          "ci_low": -3.2637507102087007,
+          "ci_high": -2.4784891688559427
+        }
+      }
+    },
+    "C7-proxy_vs_C2": {
+      "hdbscan": {
+        "proposals_matched": {
+          "mean_diff": 0.05985555555555556,
+          "ci_low": 0.049999999999999996,
+          "ci_high": 0.06666666666666667
+        },
+        "tokens_matched": {
+          "mean_diff": -0.00262600734789842,
+          "ci_low": -0.01854896829753322,
+          "ci_high": 0.049562889350880365
+        }
+      },
+      "agglomerative": {
+        "proposals_matched": {
+          "mean_diff": 0.04595388888888889,
+          "ci_low": -0.01666666666666672,
+          "ci_high": 0.11111111111111105
+        },
+        "tokens_matched": {
+          "mean_diff": -4.3442685978616735,
+          "ci_low": -4.769729182595363,
+          "ci_high": -3.915288954219333
+        }
+      }
+    }
+  },
+  "gate": {
+    "decision_view": "tokens_matched",
+    "algorithm": "agglomerative",
+    "ordering_invariant": false,
+    "c7_vs_c1_tokens": {
+      "mean_diff": -2.872463240873889,
+      "ci_low": -3.2637507102087007,
+      "ci_high": -2.4784891688559427
+    },
+    "c7_vs_c2_tokens": {
+      "mean_diff": -4.3442685978616735,
+      "ci_low": -4.769729182595363,
+      "ci_high": -3.915288954219333
+    },
+    "decision": "AMPUTATE",
+    "reading": "C7-proxy does NOT beat C1 on tokens-matched (bootstrap CI of the difference lies entirely below 0 -> C7-proxy is strictly WORSE than C1). Structural coupling confirmed -> amputation validated: DO NOT build the Cupula; report the null.",
+    "caveat": "Validity requires ordering invariance across HDBSCAN and Agglomerative; if False, treat the reading as provisional."
+  }
+}

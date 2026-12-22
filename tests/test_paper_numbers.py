@@ -228,6 +228,58 @@ def test_robustness_minstop_leaves_c7_unchanged():
     assert per1k["C7-proxy"] == min(per1k.values())
 
 
+# ── 2026-12-22 amendment: accent-folded domain-blind filter ──────────────────
+# The frozen scores above are the registered pipeline and stay as published. These tests pin
+# the dated re-score in data/amendment-2026-12-22/ (see ERRATA.md).
+
+AMEND = DATA / "amendment-2026-12-22"
+
+
+def _amend(name: str) -> dict:
+    return json.loads((AMEND / name).read_text())
+
+
+def test_amendment_accentfold_cluster_counts():
+    m = _amend("pilot_scores_accentfold.json")["metrics"]
+    assert {a: m[a]["clusters"]["agglomerative"] for a in m} == {"C1": 99, "C2": 149, "C7-proxy": 166}
+    assert {a: m[a]["clusters"]["hdbscan"] for a in m} == {"C1": 11, "C2": 2, "C7-proxy": 13}
+    per1k = {a: m[a]["clusters_per_1k_input_tokens"]["agglomerative"] for a in m}
+    assert per1k["C7-proxy"] == min(per1k.values())          # C7 still last per input token
+    assert close(per1k["C2"], 7.811, tol=1e-3) and close(per1k["C7-proxy"], 1.302, tol=1e-3)
+
+
+def test_amendment_verdict_unchanged():
+    d = _amend("pilot_scores_accentfold.json")["bootstrap_diff"]
+    for rival in ("C7-proxy_vs_C1", "C7-proxy_vs_C2"):
+        assert d[rival]["agglomerative"]["tokens_matched"]["ci_high"] < 0, rival
+    assert d["C7-proxy_vs_C1"]["hdbscan"]["tokens_matched"]["ci_high"] < 0
+
+
+def test_amendment_caching_breakeven():
+    m = _amend("pilot_scores_accentfold.json")["metrics"]
+    b = m["C1"]["input_tokens"] / N_IDEAS
+    S = m["C7-proxy"]["input_tokens"] / N_IDEAS - b
+    cpi = m["C7-proxy"]["clusters_per_idea"]["agglomerative"]
+    c1 = m["C1"]["clusters_per_1k_input_tokens"]["agglomerative"]
+    c2 = m["C2"]["clusters_per_1k_input_tokens"]["agglomerative"]
+
+    def eff(R, read=0.10):
+        return cpi * 1000.0 / (b + S * (1.15 / R + read))
+
+    assert close(eff(1e12), 5.594, tol=1e-3) and eff(1e12) < c2        # never reaches C2
+    assert close(eff(1e12, 0.16), 4.586, tol=1e-3) and eff(1e12, 0.16) < c1
+    lo, hi = 1.0, 1e6
+    for _ in range(200):
+        mid = (lo * hi) ** 0.5
+        lo, hi = (mid, hi) if eff(mid) < c1 else (lo, mid)
+    assert 60 <= (lo * hi) ** 0.5 <= 75                                 # 137 in the registered scoring
+
+
+def test_amendment_multilingual_cluster_counts():
+    m = _amend("rescore_multilingual_accentfold.json")["metrics"]
+    assert {a: m[a]["clusters"]["agglomerative"] for a in m} == {"C1": 64, "C2": 109, "C7-proxy": 150}
+
+
 # ── plain-python runner (no pytest needed) ───────────────────────────────────
 
 if __name__ == "__main__":

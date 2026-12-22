@@ -16,6 +16,9 @@
 
 </div>
 
+> [!NOTE]
+> **Errata, 2026-12-22.** The registered domain-blind filter compared accented words against an unaccented stop list. Re-scored with accent folding the verdict holds, but the reuses needed for C7 to overtake repeated sampling drop from about 137 to about 67, and the C7 cluster counts rise (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). The published numbers below are the registered ones; see [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Finding.** In a frozen pilot (one model, two creative queries, 180 ideas per arm), putting a domain specification in the prompt cost **6.8x** the input tokens of plain repeated sampling and bought **1.63x** the clusters with the English encoder (161 against 99). Per 1k input tokens that is **1.263** clusters, against **5.263** for repeated sampling and **7.601** for a style persona. Grounding adds clusters; it does not pay for them.
 
