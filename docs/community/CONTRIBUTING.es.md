@@ -32,7 +32,7 @@ ruff check .
 
 1. **Cada número publicado se verifica mediante una prueba.** Si un número cambia, cambia la prueba y explica el motivo en el pull request.
 2. **Nunca edites un archivo congelado.** Congelados: `data/PREREGISTRATION.md`, `data/pilot_*`, `data/robustness/`, `PROVENANCE.json`, `output/`, `docs/paper/paper-final.*`. Publica cualquier corrección en una fe de erratas con fecha o en una nueva versión, sin modificar el original.
-3. **Comprueba el sello antes y después de tu cambio** con `python scripts/verify_chain.py`. Los archivos listados como congelados están bajo el sello; `.github/` y los archivos de la comunidad quedan fuera de él; si un archivo sellado debe cambiar, dilo en el pull request, porque exige un sello nuevo y una versión nueva.
+3. **Comprueba el sello antes y después de tu cambio** con `python scripts/verify_chain.py`. Archivos bajo el sello: 22, registrados en `runs/20260719T201522Z/chain.json`. Bajo el sello: `data/PREREGISTRATION.md`, `data/robustness/`, `docs/paper/paper-final.*`. Congelados solo por esta regla, así que un cambio ahí no haría fallar la comprobación: `data/pilot_*` (archivos sellados: 3 de 4), `PROVENANCE.json` (archivos sellados: 0 de 1), `output/` (archivos sellados: 0 de 2); `.github/` y los archivos de la comunidad quedan fuera de él; si un archivo sellado debe cambiar, dilo en el pull request, porque exige un sello nuevo y una versión nueva.
 4. **Ningún dato privado.** Ninguna ruta personal, token ni correo electrónico privado; la única excepción son los metadatos públicos del autor.
 5. **Las decisiones van en un ADR** (`docs/adr/`), numerado y fechado, nunca reescrito.
 
