@@ -25,7 +25,7 @@ ruff check .
 
 ## Rules
 
-1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
+1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request. New functionality (a script, a check, an analysis) comes with a test in `tests/`, added in the same pull request; the CI runs the suite on every pull request.
 2. **Never edit a frozen file.** Frozen: `data/PREREGISTRATION.md`, `data/pilot_*`, `data/robustness/`, `PROVENANCE.json`, `output/`, `docs/paper/paper-final.*`. A correction goes in a dated erratum or a new version, never in place.
 3. **Check the seal before and after your change** with `python scripts/verify_chain.py`. Files under the seal: 23, recorded in `runs/20260719T201522Z/chain.json`. Under the seal: `code/`, `scripts/` and `tests/` (Python and JSON files), `data/PREREGISTRATION.md`, `data/pilot_*`, `data/robustness/`, `docs/paper/paper-final.*`. Frozen by this rule only, so a change there would not make the check fail: `PROVENANCE.json` (files sealed: 0 of 1), `output/` (files sealed: 0 of 2); `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.
