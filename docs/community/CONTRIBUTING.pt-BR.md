@@ -30,7 +30,7 @@ ruff check .
 
 ## Regras
 
-1. **Todo número publicado é verificado por um teste.** Se um número mudar, mude o teste e explique o motivo no pull request.
+1. **Todo número publicado é verificado por um teste.** Se um número mudar, mude o teste e explique o motivo no pull request. Funcionalidade nova (um script, uma verificação, uma análise) vem com um teste em `tests/`, adicionado no mesmo pull request; o CI roda a suíte em todo pull request.
 2. **Nunca edite um arquivo congelado.** Congelados: `data/PREREGISTRATION.md`, `data/pilot_*`, `data/robustness/`, `PROVENANCE.json`, `output/`, `docs/paper/paper-final.*`. Publique qualquer correção em uma errata datada ou em uma nova versão, sem alterar o original.
 3. **Confira o selo antes e depois da sua mudança** com `python scripts/verify_chain.py`. Arquivos sob o selo: 23, registrados em `runs/20260719T201522Z/chain.json`. Sob o selo: `code/`, `scripts/` e `tests/` (arquivos Python e JSON), `data/PREREGISTRATION.md`, `data/pilot_*`, `data/robustness/`, `docs/paper/paper-final.*`. Congelados só por esta regra, então uma alteração ali não faria a verificação falhar: `PROVENANCE.json` (arquivos selados: 0 de 1), `output/` (arquivos selados: 0 de 2); `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
 4. **Nenhum dado privado.** Nenhum caminho pessoal, token ou e-mail privado; a exceção são só os metadados públicos do autor.
