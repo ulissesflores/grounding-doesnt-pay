@@ -29,7 +29,7 @@
     {
       "name": "code",
       "kind": "derivation-input",
-      "merkle_root": "23510d835ce0f4670cd9b13815ca3501a3cbdb00ca8d178b11bd5157424853ae",
+      "merkle_root": "26d300f41fa1d92c53319b36fa652f97c60b9ee84814a648dbce630f1dec2faf",
       "leaves": {
         "code/pilot_common.py": "f3a27bb21cd4b2439c1702f07654fce72e6e69fb001610ef72a322894f793d4a",
         "code/pilot_config.json": "b6ff8dc8f68e16e1d1b51380bf7fd76668ea751879bcd8f506f22a5d0e960c0d",
@@ -43,11 +43,11 @@
         "scripts/make_figures.py": "62c94b731049621cb4e8a969b9170c42656f04b067acbf5d4ead4f77198f35da",
         "scripts/rescore_robustness.py": "e0f01a5e404f9a7aeba3ed0130588ffc2148dc3eddd30c9c55d273024a37e6cf",
         "scripts/verify_chain.py": "f1d1f25785bce89d1f98b4067329d4ece808f30e5d8c99f04f962721cd852778",
-        "tests/test_accent_fold.py": "6a49408b3b10b56a0184323ad302ba953853c6b7dd1d602920fbaa20e87e1be5",
+        "tests/test_accent_fold.py": "39e7003141fa41e580b66033f54bf59f0b631eb4f4b4477d39946bfe6ccb622e",
         "tests/test_paper_numbers.py": "097a00e518fad43b1842ea46d7815bc4aa3b61cc6f8fc16b419f37698f12622c"
       },
-      "hash": "23510d835ce0f4670cd9b13815ca3501a3cbdb00ca8d178b11bd5157424853ae",
-      "chain_link": "c28a5afa0f2711281c833493222c7a2aee3790778e2de392d0e186b9b0828b39"
+      "hash": "26d300f41fa1d92c53319b36fa652f97c60b9ee84814a648dbce630f1dec2faf",
+      "chain_link": "08de3491e3ba1bba911a8760167e9048713843b502dae182134b0d23134db285"
     },
     {
       "name": "preregistration",
@@ -57,7 +57,7 @@
         "data/PREREGISTRATION.md": "1093c8537ae35313785f8e3282fa8a8f8c2bb62473d372ed67ad4ded89e16188"
       },
       "hash": "1093c8537ae35313785f8e3282fa8a8f8c2bb62473d372ed67ad4ded89e16188",
-      "chain_link": "d8eb14faf61cf3acba0c6a4425dc91cd24e55e681ec3a2dbaf7fd5c8eca0aeda"
+      "chain_link": "bc0e04ea8163b2bae9fd9550d058f6a5c64dde655d373ef7dc183c3f465393d2"
     },
     {
       "name": "generation",
@@ -69,7 +69,7 @@
       "records_reverified": true,
       "record_hash_mismatches": [],
       "hash": "2c16a2adb986cc0003eebad4cedb37e8287f96d4b216e562c9625e659a38e4b5",
-      "chain_link": "fc5211b69b395675896b80272ac20666d7037eca425e7d5e8080f87f83a37501"
+      "chain_link": "e9361fba0468c1ed8fa3f7f2ac56e88b2cef052d30ba39bf4c25dfd2db56384c"
     },
     {
       "name": "scores",
@@ -89,7 +89,7 @@
         "data/robustness/rescore_summary.json": "ddb60988782a85c8a6e76b1acb4c74d047080e645cb2d696183418651265aec3"
       },
       "hash": "69e26f4e674cb6484eee7198cdab3bf8c9fd27831e6754dfb58d1b1418d7335b",
-      "chain_link": "b34942dfe6e53cd96be61189bdbd39c8b62f28000193a93458a3d676dd0dd802"
+      "chain_link": "6bfb7ce134bba0466014bcf8db6f82ce8160ece91e4ff5daa3a3999f71811de3"
     },
     {
       "name": "paper",
@@ -100,7 +100,7 @@
         "docs/paper/paper-final.pdf": "9abed1579e0f70aff967d896a3b39b43c850dbb69f55f95501d74e9a28f251bf"
       },
       "hash": "a0f57010ee0608a0d6d11f7864f0a68d0aca02852baac66e53191809699b1a64",
-      "chain_link": "86a4932f49a643872cdd5d675189d27e178f1ed450ed5a2d825a987162c430f9"
+      "chain_link": "ffce76fdfc0f9833cc64f01cfe5a81cfc21a9845247100d1f9db8f4bd5f6e35b"
     }
   ],
   "chain_order": [
@@ -110,6 +110,6 @@
     "scores",
     "paper"
   ],
-  "artifact_root": "86a4932f49a643872cdd5d675189d27e178f1ed450ed5a2d825a987162c430f9",
+  "artifact_root": "ffce76fdfc0f9833cc64f01cfe5a81cfc21a9845247100d1f9db8f4bd5f6e35b",
   "doi_anchor": "set at release: the Zenodo Version DOI binds this artifact_root"
 }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import sys
 from pathlib import Path
 
@@ -46,10 +47,8 @@ def test_score_and_stopset_use_the_fold_option(monkeypatch):
     root = Path(__file__).resolve().parent.parent / "code"
     for name, expect_removed in (("pilot_config.json", False), ("pilot_config_accentfold.json", True)):
         cfg = sp.pc.load_config(str(root / name))
-        try:
+        with contextlib.suppress(RuntimeError):
             sp.score(records, cfg)
-        except RuntimeError:
-            pass
         assert ("biomimético" not in seen["texts"][0]) is expect_removed, name
 
 
