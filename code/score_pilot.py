@@ -32,6 +32,7 @@ import json
 import re
 import sys
 import threading
+import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -70,21 +71,33 @@ def extract_ideas(text: str, min_chars: int = 3) -> list[str]:
 _WORD_RE = re.compile(r"[a-zA-ZÀ-ÿ]+")
 
 
+def fold_accents(word: str) -> str:
+    """Return the word without accents ("biomimético" -> "biomimetico")."""
+    return "".join(c for c in unicodedata.normalize("NFKD", word) if not unicodedata.combining(c))
+
+
 def build_stopset(records: list[dict], cfg: dict) -> set[str]:
-    """Seeded vocabulary to strip before embedding (so we don't measure it)."""
+    """Seeded vocabulary to strip before embedding (so we don't measure it).
+
+    With ``domain_blind.fold_accents`` the set holds accent-folded words and
+    :func:`domain_blind` must be called with ``fold=True``; the registered configuration
+    leaves it off, which keeps the 2026-07-08 scores reproducible byte for byte.
+    """
     db = cfg["scoring"]["embedding"]["domain_blind"]
-    stop = {w.lower() for w in db.get("extra_stopwords", [])}
+    fold = fold_accents if db.get("fold_accents", False) else (lambda w: w)
+    stop = {fold(w.lower()) for w in db.get("extra_stopwords", [])}
     if db.get("strip_source_vocabulary", True):
         for r in records:
             for tok in _WORD_RE.findall(r.get("source_identity", "").lower()):
                 if len(tok) > 2:
-                    stop.add(tok)
+                    stop.add(fold(tok))
     return stop
 
 
-def domain_blind(text: str, stopset: set[str], lowercase: bool = True) -> str:
+def domain_blind(text: str, stopset: set[str], lowercase: bool = True, fold: bool = False) -> str:
     t = text.lower() if lowercase else text
-    return " ".join(w for w in _WORD_RE.findall(t) if w not in stopset)
+    key = fold_accents if fold else (lambda w: w)
+    return " ".join(w for w in _WORD_RE.findall(t) if key(w) not in stopset)
 
 
 # ─── Embedding backend (with fallback) ───────────────────────────────────────
@@ -280,7 +293,8 @@ def score(records: list[dict], cfg: dict) -> dict:
         cursor += n
 
     cleaned = [
-        domain_blind(t, stopset, db.get("lowercase", True)) or t.lower()
+        domain_blind(t, stopset, db.get("lowercase", True), db.get("fold_accents", False))
+        or t.lower()
         for t in all_ideas
     ]
     if all_ideas:

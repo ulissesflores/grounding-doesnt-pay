@@ -50,7 +50,10 @@ GENERATION = "data/pilot_gen_full.jsonl"
 SCORES = ["data/pilot_scores.json", "data/pilot_posthoc.json", "data/pilot_report.md",
           "data/robustness/rescore_baseline.json", "data/robustness/rescore_multilingual.json",
           "data/robustness/rescore_minstop.json", "data/robustness/rescore_summary.json",
-          "data/robustness/ROBUSTNESS-FINDINGS.md"]
+          "data/robustness/ROBUSTNESS-FINDINGS.md",
+          "data/amendment-2026-12-22/pilot_scores_accentfold.json",
+          "data/amendment-2026-12-22/pilot_posthoc_accentfold.json",
+          "data/amendment-2026-12-22/rescore_multilingual_accentfold.json"]
 FIGURES = ["output/figures/fig1_clusters_per_1k.png", "output/figures/fig2_caching_breakeven.png"]
 PAPER = ["docs/paper/paper-final.pdf", "docs/paper/paper-final.docx"]
 

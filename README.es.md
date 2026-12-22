@@ -16,6 +16,9 @@
 
 </div>
 
+> [!NOTE]
+> **Fe de erratas, 2026-12-22.** El filtro "domain-blind" registrado comparaba palabras con acento contra una lista sin acento. Reevaluado con los acentos plegados el veredicto se mantiene, pero los reusos necesarios para que C7 supere al muestreo repetido bajan de unos 137 a unos 67, y los conteos de clústeres de C7 suben (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). Las cifras publicadas abajo son las registradas; véase [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Hallazgo.** En un piloto congelado (un modelo, dos consultas creativas, 180 ideas por brazo), poner una especificación de dominio en el prompt costó **6,8x** los tokens de entrada del muestreo repetido simple y rindió **1,63x** los grupos con el codificador en inglés (161 frente a 99). Por cada 1k tokens de entrada son **1,263** grupos, frente a **5,263** del muestreo repetido y **7,601** de una persona de estilo. El anclaje añade grupos; no los paga.
 

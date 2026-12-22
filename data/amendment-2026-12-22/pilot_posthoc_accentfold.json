@@ -1,0 +1,156 @@
+{
+  "note": "POST-HOC EXPLORATORY — NOT pre-registered. The gate decision is from score_pilot.py only. These views answer reviewer robustness questions on already-collected data.",
+  "n_records": 180,
+  "per_query": {
+    "aut_brick": {
+      "n_records": 90,
+      "clusters_per_1k_input_tok_agg": {
+        "C1": 6.329113924050633,
+        "C2": 8.010819808572618,
+        "C7-proxy": 1.3468120167321587
+      },
+      "C7_is_last_tokens_matched": true,
+      "boot_C7_vs_C1_input_tokens": {
+        "mean_diff": -3.4918775849832033,
+        "ci_low": -4.070494460855338,
+        "ci_high": -2.910156908112722,
+        "denom_a": 63.112,
+        "denom_b": 9.48
+      },
+      "verdict": "AMPUTATE-consistent"
+    },
+    "water_compartment": {
+      "n_records": 90,
+      "clusters_per_1k_input_tok_agg": {
+        "C1": 4.394426580921758,
+        "C2": 7.819103972950127,
+        "C7-proxy": 1.336275210541036
+      },
+      "C7_is_last_tokens_matched": true,
+      "boot_C7_vs_C1_input_tokens": {
+        "mean_diff": -2.2950203945261047,
+        "ci_low": -2.805102100532435,
+        "ci_high": -1.7627814562345474,
+        "denom_a": 64.358,
+        "denom_b": 9.33
+      },
+      "verdict": "AMPUTATE-consistent"
+    }
+  },
+  "budget_unit_robustness": {
+    "algorithm": "agglomerative",
+    "contrasts": {
+      "C7-proxy_vs_C1": {
+        "per_1k_input_tok": {
+          "point": {
+            "clusters_a": 166,
+            "clusters_b": 99,
+            "cluster_ratio_a_over_b": 1.6767676767676767,
+            "budget_ratio_a_over_b": 6.776714513556619
+          },
+          "boot": {
+            "mean_diff": -2.8726091575601678,
+            "ci_low": -3.261999039333644,
+            "ci_high": -2.4723958565977124,
+            "denom_a": 127.47,
+            "denom_b": 18.81
+          }
+        },
+        "per_1k_total_tok": {
+          "point": {
+            "clusters_a": 166,
+            "clusters_b": 99,
+            "cluster_ratio_a_over_b": 1.6767676767676767,
+            "budget_ratio_a_over_b": 5.2358124369226
+          },
+          "boot": {
+            "mean_diff": -1.9167697342677652,
+            "ci_low": -2.203043760559292,
+            "ci_high": -1.6242873259669077,
+            "denom_a": 134.885,
+            "denom_b": 25.762
+          }
+        },
+        "per_usd": {
+          "point": {
+            "clusters_a": 166,
+            "clusters_b": 99,
+            "cluster_ratio_a_over_b": 1.6767676767676767,
+            "budget_ratio_a_over_b": 4.3498196490799055
+          },
+          "boot": {
+            "mean_diff": -1105.6033335608925,
+            "ci_low": -1287.061773600296,
+            "ci_high": -920.2463428978444,
+            "denom_a": 0.17787500000000006,
+            "denom_b": 0.040892500000000005
+          }
+        }
+      },
+      "C7-proxy_vs_C2": {
+        "per_1k_input_tok": {
+          "point": {
+            "clusters_a": 166,
+            "clusters_b": 149,
+            "cluster_ratio_a_over_b": 1.1140939597315436,
+            "budget_ratio_a_over_b": 6.68221849444328
+          },
+          "boot": {
+            "mean_diff": -4.343182600100479,
+            "ci_low": -4.777574165728649,
+            "ci_high": -3.915288954219333,
+            "denom_a": 127.47,
+            "denom_b": 19.076
+          }
+        },
+        "per_1k_total_tok": {
+          "point": {
+            "clusters_a": 166,
+            "clusters_b": 149,
+            "cluster_ratio_a_over_b": 1.1140939597315436,
+            "budget_ratio_a_over_b": 5.2510997780978705
+          },
+          "boot": {
+            "mean_diff": -3.0552344933579465,
+            "ci_low": -3.379676585657946,
+            "ci_high": -2.7345522467798955,
+            "denom_a": 134.885,
+            "denom_b": 25.687
+          }
+        },
+        "per_usd": {
+          "point": {
+            "clusters_a": 166,
+            "clusters_b": 149,
+            "cluster_ratio_a_over_b": 1.1140939597315436,
+            "budget_ratio_a_over_b": 4.405845563192768
+          },
+          "boot": {
+            "mean_diff": -1846.9148271757902,
+            "ci_low": -2054.394801189746,
+            "ci_high": -1641.2196556601084,
+            "denom_a": 0.17787500000000006,
+            "denom_b": 0.040372500000000006
+          }
+        }
+      }
+    }
+  },
+  "C2_vs_C1": {
+    "algorithm": "agglomerative",
+    "proposals_matched": {
+      "mean_diff": 0.16115555555555555,
+      "ci_low": 0.10000000000000003,
+      "ci_high": 0.2222222222222222,
+      "denom_a": 180,
+      "denom_b": 180
+    },
+    "tokens_matched_per_1k": {
+      "mean_diff": 1.4688749732595399,
+      "ci_low": 0.8894591755254369,
+      "ci_high": 2.0486898763266974,
+      "denom_a": 19.076,
+      "denom_b": 18.81
+    }
+  }
+}

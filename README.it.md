@@ -16,6 +16,9 @@
 
 </div>
 
+> [!NOTE]
+> **Errata, 2026-12-22.** Il filtro "domain-blind" registrato confrontava parole accentate con un elenco senza accenti. Rivalutato con gli accenti ripiegati il verdetto resta, ma i riusi necessari perché C7 superi il campionamento ripetuto scendono da circa 137 a circa 67, e i conteggi di cluster di C7 salgono (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). I numeri pubblicati qui sotto sono quelli registrati; vedi [`ERRATA.md`](ERRATA.md).
+
 > [!IMPORTANT]
 > **Risultato.** In un pilota congelato (un modello, due richieste creative, 180 idee per braccio), mettere una specifica di dominio nel prompt è costato **6,8x** i token in ingresso del semplice campionamento ripetuto e ha reso **1,63x** i gruppi con il codificatore inglese (161 contro 99). Per 1k token in ingresso sono **1,263** gruppi, contro **5,263** del campionamento ripetuto e **7,601** di una persona di stile. L'ancoraggio aggiunge gruppi; non li ripaga.
 
