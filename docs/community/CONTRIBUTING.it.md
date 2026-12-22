@@ -32,7 +32,7 @@ ruff check .
 
 1. **Ogni numero pubblicato è verificato da un test.** Se un numero cambia, cambia il test e spiega il motivo nella pull request.
 2. **Non modificare mai un file congelato.** Congelati: `data/PREREGISTRATION.md`, `data/pilot_*`, `data/robustness/`, `PROVENANCE.json`, `output/`, `docs/paper/paper-final.*`. Pubblica ogni correzione in un'errata corrige datata o in una nuova versione, senza modificare l'originale.
-3. **Controlla il sigillo prima e dopo la tua modifica** con `python scripts/verify_chain.py`. I file elencati come congelati sono sotto il sigillo; `.github/` e i file della comunità ne restano fuori; se un file sigillato deve cambiare, dillo nella pull request, perché richiede un nuovo sigillo e una nuova versione.
+3. **Controlla il sigillo prima e dopo la tua modifica** con `python scripts/verify_chain.py`. File sotto il sigillo: 22, registrati in `runs/20260719T201522Z/chain.json`. Sotto il sigillo: `data/PREREGISTRATION.md`, `data/robustness/`, `docs/paper/paper-final.*`. Congelati solo da questa regola, quindi una modifica lì non farebbe fallire il controllo: `data/pilot_*` (file sigillati: 3 su 4), `PROVENANCE.json` (file sigillati: 0 su 1), `output/` (file sigillati: 0 su 2); `.github/` e i file della comunità ne restano fuori; se un file sigillato deve cambiare, dillo nella pull request, perché richiede un nuovo sigillo e una nuova versione.
 4. **Nessun dato privato.** Nessun percorso personale, token o indirizzo e-mail privato; l'unica eccezione sono i metadati pubblici dell'autore.
 5. **Le decisioni vanno in un ADR** (`docs/adr/`), numerato e datato, mai riscritto.
 

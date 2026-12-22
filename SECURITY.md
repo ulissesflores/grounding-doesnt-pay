@@ -1,6 +1,6 @@
 # Security policy
 
-This repository is a pre-registered replication package with a hash-chained provenance record. It runs no service, holds no secrets and accepts no user data.
+This repository is a pre-registered replication package with a hash-chained provenance record. It runs no service and accepts no user data, and no key or secret is stored in it. The replay uses only frozen records; the frozen pilot harness `code/run_pilot_c1c7.py`, which is not part of the replay, can read an OpenRouter or Cerebras API key from the environment of whoever runs it.
 
 ## What counts as a security issue here
 
