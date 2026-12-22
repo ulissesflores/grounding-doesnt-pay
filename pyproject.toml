@@ -48,4 +48,4 @@ ignore = ["E501"]  # long lines in data-heavy tables/docstrings are intentional
 "scripts/make_figures.py" = ["E402"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "assets/brand"]
