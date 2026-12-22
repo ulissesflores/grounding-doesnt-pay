@@ -23,6 +23,36 @@ def test_registered_config_does_not_fold():
     assert cfg["scoring"]["embedding"]["domain_blind"].get("fold_accents", False) is False
 
 
+def test_score_and_stopset_use_the_fold_option(monkeypatch):
+    """``score`` hands the embedder accent-folded-filtered text only when the option is on."""
+    records = [
+        {
+            "arm": arm,
+            "query_id": "q",
+            "source_identity": "dominio-01-biomimetico",
+            "input_tokens": 10,
+            "output_tokens": 5,
+            "output_text": "- sistema biomimético de ventilação natural",
+        }
+        for arm in ("C1", "C2", "C7-proxy")
+    ]
+    seen = {}
+
+    def fake_embed(texts, cfg):
+        seen["texts"] = list(texts)
+        raise RuntimeError("stop after the filter")
+
+    monkeypatch.setattr(sp, "embed_corpus", fake_embed)
+    root = Path(__file__).resolve().parent.parent / "code"
+    for name, expect_removed in (("pilot_config.json", False), ("pilot_config_accentfold.json", True)):
+        cfg = sp.pc.load_config(str(root / name))
+        try:
+            sp.score(records, cfg)
+        except RuntimeError:
+            pass
+        assert ("biomimético" not in seen["texts"][0]) is expect_removed, name
+
+
 if __name__ == "__main__":
     test_fold_accents_removes_accented_seed_words()
     test_registered_config_does_not_fold()
