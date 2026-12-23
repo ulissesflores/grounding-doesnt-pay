@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "grounding-doesnt-pay"
-version = "0.1.0"
+version = "0.1.1"
 description = "Replication package for 'Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity'"
 readme = "README.md"
 requires-python = ">=3.11"

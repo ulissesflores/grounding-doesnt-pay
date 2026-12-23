@@ -4,9 +4,13 @@ cff-version: 1.2.0
 message: "If you use this replication package or cite the paper, please use the metadata below."
 title: "Grounding Doesn't Pay — replication package"
 type: software
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-07-19"
 doi: "10.5281/zenodo.21445129"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21445390"
+    description: "Version DOI of release 0.1.1"
 repository-code: "https://github.com/ulissesflores/grounding-doesnt-pay"
 authors:
   - family-names: "Flores"
