@@ -16,9 +16,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** The registered domain-blind filter compared accented words against an unaccented stop list. Re-scored with accent folding the verdict holds, but the total uses needed for C7 to overtake repeated sampling drop from about 137 to about 67 (agglomerative clustering, English encoder, 0.10x read price), and the C7 cluster counts rise (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). The published numbers below are the registered ones; see [`ERRATA.md`](ERRATA.md). The correction of the same day also limits two claims below: C7 stays below the style persona at any number of total uses under agglomerative clustering and under HDBSCAN with the multilingual encoder, but not under HDBSCAN with the English encoder (C2 has 2 clusters there and C7 passes it after 2 to 3 total uses), and the per-proposal gain no longer reverses under HDBSCAN with the English encoder.
-
 > [!IMPORTANT]
 > **Finding.** In a frozen pilot (one model, two creative queries, 180 ideas per arm), putting a domain specification in the prompt cost **6.8x** the input tokens of plain repeated sampling and bought **1.63x** the clusters with the English encoder (161 against 99). Per 1k input tokens that is **1.263** clusters, against **5.263** for repeated sampling and **7.601** for a style persona. Grounding adds clusters; it does not pay for them.
 
@@ -149,3 +146,7 @@ Cite the concept DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.
 ## License
 
 Source code under **Apache-2.0** ([`LICENSE`](LICENSE)); paper text and figures under **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). See [`NOTICE`](NOTICE). The laboratory mark is not covered by either license.
+
+## Correction note
+
+**2026-12-22.** The registered filter compared accented words against an unaccented stop list. With accent folding the verdict holds, but total uses for C7 to overtake repeated sampling fall from about 137 to about 67, and C7 clusters rise (161→166; HDBSCAN 9→13). Two claims about C7 are also narrowed. See [`ERRATA.md`](ERRATA.md).

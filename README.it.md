@@ -16,9 +16,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** Il filtro "domain-blind" registrato confrontava parole accentate con un elenco senza accenti. Rivalutato con gli accenti ripiegati il verdetto resta, ma gli usi totali necessari perché C7 superi il campionamento ripetuto scendono da circa 137 a circa 67 (clustering agglomerativo, codificatore inglese, lettura a 0,10x), e i conteggi di cluster di C7 salgono (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). I numeri pubblicati qui sotto sono quelli registrati; vedi [`ERRATA.md`](ERRATA.md). La correzione dello stesso giorno limita anche due affermazioni qui sotto: C7 resta sotto la persona di stile con qualsiasi numero di usi totali nel clustering agglomerativo e con HDBSCAN e il codificatore multilingue, ma non con HDBSCAN e il codificatore inglese (lì C2 ha 2 gruppi e C7 lo supera con 2-3 usi totali), e il guadagno per proposta non si inverte più con HDBSCAN e il codificatore inglese.
-
 > [!IMPORTANT]
 > **Risultato.** In un pilota congelato (un modello, due richieste creative, 180 idee per braccio), mettere una specifica di dominio nel prompt è costato **6,8x** i token in ingresso del semplice campionamento ripetuto e ha reso **1,63x** i gruppi con il codificatore inglese (161 contro 99). Per 1k token in ingresso sono **1,263** gruppi, contro **5,263** del campionamento ripetuto e **7,601** di una persona di stile. L'ancoraggio aggiunge gruppi; non li ripaga.
 
@@ -149,3 +146,7 @@ Cita il DOI del concetto [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zen
 ## Licenza
 
 Codice sorgente sotto **Apache-2.0** ([`LICENSE`](LICENSE)); testo e figure dell'articolo sotto **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). Vedi il [`NOTICE`](NOTICE). Il marchio del laboratorio non è coperto da nessuna delle due licenze.
+
+## Nota di correzione
+
+**2026-12-22.** Il filtro registrato confrontava parole accentate con una lista senza accenti. Con gli accenti normalizzati il verdetto regge, ma gli usi totali perché C7 superi il campionamento ripetuto scendono da circa 137 a 67, e i cluster di C7 salgono (161→166; HDBSCAN 9→13). Due affermazioni su C7 risultano limitate. Vedi [`ERRATA.md`](ERRATA.md).

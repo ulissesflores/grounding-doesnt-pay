@@ -16,9 +16,6 @@
 
 </div>
 
-> [!NOTE]
-> **Errata, 2026-12-22.** O filtro "domain-blind" registrado comparava palavras com acento contra uma lista sem acento. Reescorado com acento dobrado, o veredito se mantém, mas os usos totais para o C7 passar a amostragem repetida caem de cerca de 137 para cerca de 67 (agrupamento aglomerativo, codificador inglês, leitura a 0,10x), e as contagens de clusters do C7 sobem (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). Os números publicados abaixo são os registrados; veja [`ERRATA.md`](ERRATA.md). A correção do mesmo dia também limita duas afirmações abaixo: o C7 fica abaixo da persona de estilo com qualquer número de usos totais no agrupamento aglomerativo e no HDBSCAN com o codificador multilíngue, mas não no HDBSCAN com o codificador inglês (o C2 tem 2 grupos ali e o C7 o passa com 2 a 3 usos totais), e o ganho por proposta deixa de inverter no HDBSCAN com o codificador inglês.
-
 > [!IMPORTANT]
 > **Achado.** Em um piloto congelado (um modelo, duas consultas criativas, 180 ideias por braço), colocar uma especificação de domínio no prompt custou **6,8x** os tokens de entrada da amostragem repetida simples e rendeu **1,63x** os grupos com o codificador em inglês (161 contra 99). Por 1k tokens de entrada, são **1,263** grupos, contra **5,263** da amostragem repetida e **7,601** de uma persona de estilo. A ancoragem acrescenta grupos; não paga por eles.
 
@@ -149,3 +146,7 @@ Cite o DOI do conceito [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenod
 ## Licença
 
 Código-fonte sob **Apache-2.0** ([`LICENSE`](LICENSE)); texto e figuras do artigo sob **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). Veja o [`NOTICE`](NOTICE). A marca do laboratório não é coberta por nenhuma das duas licenças.
+
+## Nota de correção
+
+**2026-12-22.** O filtro registrado comparava palavras acentuadas com uma lista sem acento. Com acento dobrado o veredito se mantém, mas os usos totais para o C7 passar a amostragem repetida caem de cerca de 137 para 67, e os clusters do C7 sobem (161→166; HDBSCAN 9→13). Duas afirmações sobre o C7 ficam limitadas. Veja [`ERRATA.md`](ERRATA.md).
