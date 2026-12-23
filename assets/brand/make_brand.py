@@ -422,7 +422,7 @@ SPEC = {
     "text": {
         "en": dict(
             title="Grounding doesn't pay",
-            tag="In this pilot a domain spec in the prompt yields the fewest clusters per input token: {c7} against {c1} for repeated sampling and {c2} for style personas.",
+            tag="In this pilot a domain spec in the prompt yields {c7} clusters per 1k input tokens; repeated sampling yields {c1}.",
             chips="per 1k input tokens  ·  judge-free scoring  ·  180 frozen records  ·  sealed SHA-256 chain",
             cards=[
                 "more input tokens for C7 (domain spec) than for C1 (repeated sampling): {t7} against {t1}",
@@ -435,7 +435,7 @@ SPEC = {
         ),
         "pt-BR": dict(
             title="Ancorar não compensa",
-            tag="Neste piloto, uma especificação de domínio no prompt rende o menor número de grupos por token de entrada: {c7}, contra {c1} e {c2}.",
+            tag="Neste piloto, uma especificação de domínio no prompt rende {c7} grupos por 1k tokens de entrada; a amostragem repetida rende {c1}.",
             chips="por 1k tokens de entrada  ·  pontuação sem juiz  ·  180 registros congelados  ·  cadeia SHA-256 selada",
             cards=[
                 "mais tokens de entrada no C7 (especificação) que no C1 (amostragem repetida): {t7} contra {t1}",
@@ -448,7 +448,7 @@ SPEC = {
         ),
         "es": dict(
             title="Anclar no compensa",
-            tag="En este piloto, una especificación de dominio en el prompt rinde el menor número de grupos por token de entrada: {c7}, frente a {c1} y {c2}.",
+            tag="En este piloto, una especificación de dominio en el prompt rinde {c7} grupos por 1k tokens de entrada; el muestreo repetido, {c1}.",
             chips="por 1k tokens de entrada  ·  puntuación sin juez  ·  180 registros congelados  ·  cadena SHA-256 sellada",
             cards=[
                 "más tokens de entrada en C7 (especificación) que en C1 (muestreo repetido): {t7} frente a {t1}",
@@ -461,7 +461,7 @@ SPEC = {
         ),
         "it": dict(
             title="Ancorare non conviene",
-            tag="In questo pilota, una specifica di dominio nel prompt rende il minor numero di gruppi per token di input: {c7}, contro {c1} e {c2}.",
+            tag="In questo pilota, una specifica di dominio nel prompt rende {c7} gruppi per 1k token di input; il campionamento ripetuto, {c1}.",
             chips="ogni 1k token di input  ·  punteggio senza giudice  ·  180 record congelati  ·  catena SHA-256 sigillata",
             cards=[
                 "più token di input in C7 (specifica) che in C1 (campionamento ripetuto): {t7} contro {t1}",
@@ -474,7 +474,7 @@ SPEC = {
         ),
         "he": dict(
             title="עיגון לא משתלם",
-            tag="בפיילוט הזה מפרט תחומי בפרומפט מניב הכי מעט אשכולות לכל אסימון קלט: {c7} מול {c1} בדגימה חוזרת ו-{c2} בפרסונות סגנון.",
+            tag="בפיילוט הזה מפרט תחומי בפרומפט מניב {c7} אשכולות לכל 1,000 אסימוני קלט; דגימה חוזרת מניבה {c1}.",
             chips="לכל 1,000 אסימוני קלט  ·  ניקוד ללא שופט  ·  180 רשומות קפואות  ·  שרשרת SHA-256 חתומה",
             cards=[
                 "יותר אסימוני קלט ב-C7 (מפרט) מאשר ב-C1 (דגימה חוזרת): {t7} מול {t1}",

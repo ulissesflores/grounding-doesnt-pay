@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "grounding-doesnt-pay",
-  "description": "Replication package for the paper 'Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity' — a pre-registered, judge-free, token-matched pilot showing in-context domain grounding is never the token-efficient frontier for creative diversity. Includes the frozen generation, the pre-registered scorer, encoder-robustness re-scores, and a Merkle-tree + hash-chain provenance seal.",
+  "description": "Replication package for the paper 'Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity' — a pre-registered, judge-free, token-matched pilot in which an in-context domain specification yields fewer clusters per uncached input token than repeated sampling. Includes the frozen generation, the pre-registered scorer, encoder-robustness re-scores, and a Merkle-tree + hash-chain provenance seal.",
   "codeRepository": "https://github.com/ulissesflores/grounding-doesnt-pay",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "version": "0.1.0",

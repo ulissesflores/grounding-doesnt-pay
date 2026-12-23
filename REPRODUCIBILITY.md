@@ -67,7 +67,7 @@ what was captured.
 | `code/` | Harness verbatim: `run_pilot_c1c7.py` (generation), `score_pilot.py` (pre-registered scoring), `posthoc_analysis.py`, `pilot_common.py`, `pilot_config.json`. |
 | `data/` | Frozen: `pilot_gen_full.jsonl` (180 records, SHA-256 each), `pilot_scores.json`, `pilot_posthoc.json`, `PREREGISTRATION.md`, `robustness/`. |
 | `scripts/` | `make_figures.py`, `rescore_robustness.py`, `hash_utils.py`, `build_chain.py` (author seal), `verify_chain.py` (reviewer proof). |
-| `tests/` | `test_paper_numbers.py` — every number ↔ data. |
+| `tests/` | `test_paper_numbers.py`: selected paper numbers against the data; `test_accent_fold.py`: the accent-folding comparison. |
 | `assets/brand/` | README pictures, drawn by `make_brand.py` from `data/pilot_scores.json`; `test_brand_numbers.py` recomputes the drawn numbers from the raw records (outside the seal). |
 | `assets/demo/` | `vhs` tapes and the terminal GIFs of the README (outside the seal). |
 | `output/figures/` | `fig1_*`, `fig2_*` regenerated from the scores. |
