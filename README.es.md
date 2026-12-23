@@ -16,9 +16,6 @@
 
 </div>
 
-> [!NOTE]
-> **Fe de erratas, 2026-12-22.** El filtro "domain-blind" registrado comparaba palabras con acento contra una lista sin acento. Reevaluado con los acentos plegados el veredicto se mantiene, pero los usos totales necesarios para que C7 supere al muestreo repetido bajan de unos 137 a unos 67 (agrupamiento aglomerativo, codificador en inglés, lectura a 0,10x), y los conteos de clústeres de C7 suben (161 -> 166 agglomerative, 9 -> 13 HDBSCAN). Las cifras publicadas abajo son las registradas; véase [`ERRATA.md`](ERRATA.md). La corrección del mismo día también limita dos afirmaciones de abajo: C7 queda por debajo de la persona de estilo con cualquier número de usos totales en el agrupamiento aglomerativo y en HDBSCAN con el codificador multilingüe, pero no en HDBSCAN con el codificador en inglés (C2 tiene 2 grupos allí y C7 lo supera con 2 a 3 usos totales), y la ganancia por propuesta deja de invertirse en HDBSCAN con el codificador en inglés.
-
 > [!IMPORTANT]
 > **Hallazgo.** En un piloto congelado (un modelo, dos consultas creativas, 180 ideas por brazo), poner una especificación de dominio en el prompt costó **6,8x** los tokens de entrada del muestreo repetido simple y rindió **1,63x** los grupos con el codificador en inglés (161 frente a 99). Por cada 1k tokens de entrada son **1,263** grupos, frente a **5,263** del muestreo repetido y **7,601** de una persona de estilo. El anclaje añade grupos; no los paga.
 
@@ -149,3 +146,7 @@ Cita el DOI del concepto [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zen
 ## Licencia
 
 Código fuente bajo **Apache-2.0** ([`LICENSE`](LICENSE)); texto y figuras del artículo bajo **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)). Véase el [`NOTICE`](NOTICE). La marca del laboratorio no está cubierta por ninguna de las dos licencias.
+
+## Nota de corrección
+
+**2026-12-22.** El filtro registrado comparaba palabras con tilde contra una lista sin tildes. Con las tildes plegadas el veredicto se mantiene, pero los usos totales para que C7 supere al muestreo repetido bajan de unos 137 a 67, y los clusters de C7 suben (161→166; HDBSCAN 9→13). Dos afirmaciones sobre C7 quedan limitadas. Véase [`ERRATA.md`](ERRATA.md).
