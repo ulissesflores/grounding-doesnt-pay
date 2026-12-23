@@ -9,7 +9,7 @@
 numpy==2.4.6
 scipy==1.17.1
 scikit-learn==1.9.0
-joblib==1.5.3
+joblib==1.6.0
 threadpoolctl==3.6.0
 
 # Pre-registered encoder (all-MiniLM-L6-v2). Heavier (pulls torch); the exact
