@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="6,8x tokens de entrada; 1,63x grupos com o codificador em inglês, 161 contra 99, teto de 1,8x; 1,263 grupos por 1k tokens de entrada no C7, o último dos três braços; 5,425, o melhor caso do C7 com cache reusado sem limite e leitura a 0,10x (codificador inglês), ainda abaixo dos 7,601 do C2." src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="6,8x tokens de entrada; 1,63x grupos com o codificador em inglês, 161 contra 99, teto de 1,8x; 1,263 grupos por 1k tokens de entrada no C7, o último dos três braços; 5,425, o melhor caso do C7 com cache reusado sem limite e leitura a 0,10x (agrupamento aglomerativo, codificador inglês), ainda abaixo dos 7,601 do C2." src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Artigo: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (em inglês, primeira edição, julho de 2026; uma segunda edição está em preparação), *Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity*. Cite o DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129).

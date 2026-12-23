@@ -86,9 +86,9 @@ def fmt(value: float, lang: str, decimals: int = 0, sign: bool = False) -> str:
 
 
 def wrap(s: str, width: int) -> list[str]:
-    """Split text into lines of at most ``width`` characters, breaking only between words."""
+    """Split text into lines of at most ``width`` characters, breaking only at plain spaces (a no-break space holds)."""
     lines, cur = [], ""
-    for w in s.split():
+    for w in s.split(" "):
         if cur and len(cur) + 1 + len(w) > width:
             lines.append(cur)
             cur = w
@@ -435,8 +435,8 @@ SPEC = {
             cards=[
                 "input tokens of C7 (domain spec) against C1 (repeated sampling)",
                 "clusters of C7 against C1, English encoder: {k7} and {k1}; ceiling {ceilx}",
-                "clusters per 1k input tokens for C7, last of the three arms (C1 {c1}, C2 {c2})",
-                "best case for C7 (cached spec, English encoder), still below C2 at {c2}",
+                "clusters per 1k input tokens for C7, last of the three arms (C1\u00a0{c1}, C2\u00a0{c2})",
+                "C7 in its best cache case, agglomerative, English encoder; C2:\u00a0{c2}",
             ],
             chart_title="Clusters per 1k input tokens, by arm (agglomerative clustering)",
             note="One model (Grok-4.20), two creative queries, {n} ideas per arm. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 is last again.",
@@ -448,8 +448,8 @@ SPEC = {
             cards=[
                 "tokens de entrada do C7 (especificação) contra o C1 (amostragem repetida)",
                 "grupos do C7 contra o C1, codificador inglês: {k7} e {k1}; teto {ceilx}",
-                "grupos por 1k tokens de entrada no C7, o último (C1 {c1}, C2 {c2})",
-                "melhor caso do C7 (com cache, codificador inglês), abaixo do C2: {c2}",
+                "grupos por 1k tokens de entrada no C7, o último (C1\u00a0{c1}, C2\u00a0{c2})",
+                "C7 no melhor caso de cache, aglomerativo, codificador inglês; C2:\u00a0{c2}",
             ],
             chart_title="Grupos por 1k tokens de entrada, por braço (agrupamento aglomerativo)",
             note="Um modelo (Grok-4.20), duas consultas criativas, {n} ideias por braço. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; o C7 fica em último de novo.",
@@ -461,8 +461,8 @@ SPEC = {
             cards=[
                 "tokens de entrada de C7 (especificación) frente a C1 (muestreo repetido)",
                 "grupos de C7 frente a C1, codificador inglés: {k7} y {k1}; techo {ceilx}",
-                "grupos por 1k tokens de entrada en C7, el último (C1 {c1}, C2 {c2})",
-                "mejor caso de C7 (con caché, codificador inglés), por debajo de C2: {c2}",
+                "grupos por 1k tokens de entrada en C7, el último (C1\u00a0{c1}, C2\u00a0{c2})",
+                "C7 en su mejor caso de caché, aglomerativo, codificador inglés; C2:\u00a0{c2}",
             ],
             chart_title="Grupos por 1k tokens de entrada, por brazo (agrupamiento aglomerativo)",
             note="Un modelo (Grok-4.20), dos consultas creativas, {n} ideas por brazo. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 queda último otra vez.",
@@ -474,8 +474,8 @@ SPEC = {
             cards=[
                 "token di input di C7 (specifica) rispetto a C1 (campionamento ripetuto)",
                 "gruppi di C7 rispetto a C1, codificatore inglese: {k7} e {k1}; tetto {ceilx}",
-                "gruppi ogni 1k token di input in C7, l'ultimo (C1 {c1}, C2 {c2})",
-                "caso migliore di C7 (con cache, codificatore inglese), sotto C2: {c2}",
+                "gruppi ogni 1k token di input in C7, l'ultimo (C1\u00a0{c1}, C2\u00a0{c2})",
+                "C7 nel caso migliore di cache, agglomerativo, codificatore inglese; C2:\u00a0{c2}",
             ],
             chart_title="Gruppi ogni 1k token di input, per braccio (clustering agglomerativo)",
             note="Un modello (Grok-4.20), due richieste creative, {n} idee per braccio. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 è di nuovo ultimo.",
@@ -487,8 +487,8 @@ SPEC = {
             cards=[
                 "אסימוני הקלט של C7 (מפרט) מול C1 (דגימה חוזרת)",
                 "אשכולות C7 מול C1, מקודד אנגלי: {k7} ו-{k1}; תקרה {ceilx}",
-                "אשכולות לכל 1,000 אסימוני קלט ב-C7, האחרונה (C1 {c1})",
-                "המקרה הטוב של C7 (עם מטמון), מתחת ל-C2: {c2}",
+                "אשכולות לכל 1,000 אסימוני קלט ב-C7, האחרונה (C1\u00a0{c1})",
+                "מקרה המטמון הטוב של C7, אגלומרטיבי, מקודד אנגלי; C2:\u00a0{c2}",
             ],
             chart_title="אשכולות לכל 1,000 אסימוני קלט, לפי זרוע (אשכול אגלומרטיבי)",
             note="מודל אחד (Grok-4.20), שתי שאילתות יצירתיות, {n} רעיונות לכל זרוע. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 שוב אחרונה.",

@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="6.8x input tokens; 1.63x clusters with the English encoder, 161 against 99, ceiling 1.8x; 1.263 clusters per 1k input tokens for C7, last of three arms; 5.425, the best case for C7 with an unlimited cache at a 0.10x read price (English encoder), still below C2's 7.601." src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="6.8x input tokens; 1.63x clusters with the English encoder, 161 against 99, ceiling 1.8x; 1.263 clusters per 1k input tokens for C7, last of three arms; 5.425, the best case for C7 with an unlimited cache at a 0.10x read price (agglomerative clustering, English encoder), still below C2's 7.601." src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Paper: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (English, first edition, July 2026; a second edition is in preparation), *Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity*. Cite the DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129).
