@@ -17,9 +17,11 @@ deposit description gave one ceiling (1.8x) for both encoders; with the multilin
 
 ## Decision
 
-1. The banner and the text name the unit, 1k input tokens. A test redraws every picture and compares the bytes.
+1. The banner and the text name the unit, 1k input tokens. A test redraws every picture and compares the bytes, and the
+   generator refuses a caption of more than three lines.
 2. The opening has three numbers. The other arms, caching and HDBSCAN stay in the results.
-3. The README and the metadata say "selected paper numbers", and limit each claim to its algorithm and encoder.
+3. The README and the metadata say "selected paper numbers", and name the algorithm and the encoder where the result
+   depends on them.
 
 ## Consequences
 

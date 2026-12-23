@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="In questo pilota, una specifica di dominio nel prompt rende 1,263 gruppi per 1k token di input; il campionamento ripetuto, 5,263." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="1,263 gruppi per 1k token di input con una specifica di dominio nel prompt, 5,263 con campionamento ripetuto (codificatore inglese, agglomerativo)." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
@@ -17,7 +17,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** In un pilota congelato (un modello, due richieste creative), mettere una specifica di dominio nel prompt è costato **6,8x** i token in ingresso del semplice campionamento ripetuto e ha reso **1,263** gruppi per 1k token in ingresso, contro **5,263**. A parità di numero di idee, la specifica ha dato più gruppi con uno dei due algoritmi di raggruppamento, e quel guadagno non ha coperto il costo. La persona di stile, la cache e il secondo algoritmo sono in [Risultati](#risultati).
+> **Risultato.** In un pilota congelato (un modello, due richieste creative; codificatore inglese, raggruppamento agglomerativo), mettere una specifica di dominio nel prompt è costato **6,8x** i token in ingresso del semplice campionamento ripetuto e ha reso **1,263** gruppi per 1k token in ingresso, contro **5,263**. A parità di numero di idee, la specifica ha dato più gruppi con uno dei due algoritmi di raggruppamento, e quel guadagno non ha coperto il costo. La persona di stile, la cache e il secondo algoritmo sono in [Risultati](#risultati).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
@@ -30,7 +30,7 @@ Articolo: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (in inglese
 
 1. **Una contabilità per token di una specifica di dominio nel contesto.** I tre bracci ricevono lo stesso numero di idee, quindi la differenza di costo è evidente: C7 legge 127.470 token in ingresso, C1 ne legge 18.810.
 2. **Due algoritmi di raggruppamento e due codificatori, affiancati.** L'ordine dei bracci cambia con l'algoritmo; in gruppi per token in ingresso senza cache, C7 resta sotto il campionamento ripetuto con entrambi.
-3. **Un pacchetto che chiunque verifica offline.** I 180 record di generazione sono sigillati con SHA-256; numeri selezionati dell'articolo sono controllati contro i punteggi congelati e le figure ridisegnate in pochi secondi, e i punteggi stessi si possono rideterminare con la Via 2, più pesante.
+3. **Un pacchetto che chiunque può verificare offline.** I 180 record di generazione sono sigillati con SHA-256; numeri selezionati dell'articolo sono controllati contro i punteggi congelati e le figure ridisegnate in pochi secondi, e i punteggi stessi si possono rideterminare con la Via 2, più pesante.
 
 ## In sintesi
 
@@ -83,7 +83,7 @@ CHAIN INTACT
 Ciò che i dati congelati sostengono, con cifre selezionate verificate in `tests/test_paper_numbers.py` o in `assets/brand/test_brand_numbers.py`:
 
 - **Per token, C7 perde contro il campionamento ripetuto in ogni confronto senza cache.** Quattro punteggi (due algoritmi, due codificatori) per tre unità di budget (token in ingresso, token totali, US$): C7 sta sotto C1 in 12 su 12 e mai primo. È ultimo tra i tre bracci in 11; l'eccezione è HDBSCAN con il codificatore inglese per US$, dove C7 (50,6 gruppi per US$) sta appena sopra C2 (49,5), e C2 ha lì solo 2 gruppi.
-- **Per idea, il guadagno è reale, ma stretto.** Nella vista agglomerativa con il codificatore inglese, C7 ha 161 gruppi su 180 idee contro 99 di C1: +0,344 per idea, e il tetto che 180 idee pongono sui 99 gruppi di C1 è 1,8x (il codificatore multilingue dà 141 contro 66, 2,14x, e un tetto di 2,73x; il rapporto di 6,8x sui token è maggiore di entrambi). L'articolo riporta medie bootstrap di +0,19 (intervallo da 0,13 a 0,26) e +0,26 con il codificatore multilingue; il ricampionamento riduce un conteggio di gruppi distinti, quindi quelle medie, e il deficit per 1k token in ingresso di -2,89 contro i -4,00 osservati, stanno più vicini allo zero dei conteggi, e i loro intervalli non contengono le differenze osservate. Leggi la direzione, non l'ampiezza. Con il codificatore inglese, il risultato registrato di HDBSCAN inverte il guadagno (9 gruppi contro 11); con il confronto senza accenti C7 ha 13 contro 11 e il contrasto è indistinguibile da zero (vedi [`ERRATA.md`](ERRATA.md)). Nel clustering agglomerativo, la differenza media bootstrap registrata rispetto alla persona di stile C2 è +0,045 con un intervallo che include lo zero.
+- **Per idea, il guadagno è reale, ma stretto.** Nella vista agglomerativa con il codificatore inglese, C7 ha 161 gruppi su 180 idee contro 99 di C1: +0,344 per idea, e il tetto che 180 idee pongono sui 99 gruppi di C1 è 1,8x (il codificatore multilingue dà 141 contro 66, 2,14x, e un tetto di 2,73x; il rapporto di 6,8x sui token è maggiore di entrambi). L'articolo riporta medie bootstrap di +0,19 (intervallo da 0,13 a 0,26) e +0,26 con il codificatore multilingue; il ricampionamento riduce un conteggio di gruppi distinti, quindi quelle medie, e il deficit per 1k token in ingresso di -2,89 contro i -4,00 osservati, stanno più vicini allo zero dei conteggi, e i loro intervalli non contengono le differenze osservate. Leggi la direzione, non l'ampiezza. Con il codificatore inglese, il risultato registrato di HDBSCAN inverte il guadagno (9 gruppi contro 11); con il confronto senza accenti C7 ha 13 contro 11 e il contrasto è indistinguibile da zero (vedi [`ERRATA.md`](ERRATA.md)). Nel clustering agglomerativo, con il codificatore inglese, la differenza media bootstrap registrata rispetto alla persona di stile C2 è +0,045 con un intervallo che include lo zero.
 - **La cache riduce il divario, ma con il clustering agglomerativo C7 non raggiunge la persona di stile.** Con una specifica in cache una volta (scritta a 1,25x, letta a 0,10x o 0,16x), C7 resta sotto C2 con qualsiasi numero di usi totali, a entrambi i prezzi di lettura e con entrambi i codificatori, nel clustering agglomerativo (caso migliore di 5,425 contro 7,601 con il codificatore inglese). Non vale con HDBSCAN e il codificatore inglese: lì C2 ha solo 2 gruppi e C7 lo supera con 3 usi totali (2 con il punteggio del confronto senza accenti di [`ERRATA.md`](ERRATA.md)). Rispetto al campionamento ripetuto, dipende dal codificatore e dal prezzo di lettura. Codificatore inglese, il calcolo dell'articolo: C7 supera C1 solo dopo circa 137 usi totali identici con lettura a 0,10x (limite di 5,425 contro 5,263), e mai alla tariffa di 0,16x indicata per il modello (limite di 4,448). Codificatore multilingue: dopo circa 12 usi totali a 0,10x e circa 30 a 0,16x (circa 9 e 15 con il punteggio del confronto senza accenti). Nel pilota, le 60 chiamate di C7 hanno usato 53 identità di origine, quindi una specifica è stata usata in media 1,1 volte. Queste cifre sono illustrative, derivate dai token registrati, non da una fattura. L'abstract dell'articolo dice "qualsiasi regime di cache del prompt"; la sua sezione 5 riporta le eccezioni del codificatore inglese, e questa pagina e [`ERRATA.md`](ERRATA.md) riportano i casi multilingue e HDBSCAN.
 
 ## Cosa si afferma e cosa no
@@ -150,4 +150,4 @@ Codice sorgente sotto **Apache-2.0** ([`LICENSE`](LICENSE)); testo e figure dell
 
 ## Nota di correzione
 
-**2026-12-22.** Il filtro registrato confrontava parole accentate con una lista senza accenti. Con il confronto senza accenti il verdetto regge, ma gli usi totali perché C7 superi il campionamento ripetuto scendono da circa 137 a circa 67, e i cluster di C7 salgono (161→166; HDBSCAN 9→13). Due affermazioni su C7 risultano limitate. Vedi [`ERRATA.md`](ERRATA.md).
+**2026-12-22.** Il filtro registrato confrontava parole accentate con una lista senza accenti. Nel confronto senza accenti il verdetto regge; gli usi totali perché C7 superi il campionamento ripetuto (codificatore inglese, agglomerativo, lettura a 0,10x) scendono da circa 137 a circa 67, e i gruppi di C7 salgono (161→166; HDBSCAN 9→13). Vedi [`ERRATA.md`](ERRATA.md).

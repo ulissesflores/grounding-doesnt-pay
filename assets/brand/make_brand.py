@@ -97,6 +97,14 @@ def wrap(s: str, width: int) -> list[str]:
     return lines + [cur]
 
 
+def fit(s: str, width: int, most: int) -> list[str]:
+    """Wrap ``s`` and refuse a text that needs more than ``most`` lines, instead of cutting it."""
+    lines = wrap(s, width)
+    if len(lines) > most:
+        raise ValueError(f"{len(lines)} lines, at most {most}: {s}")
+    return lines
+
+
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
@@ -211,7 +219,7 @@ def banner(spec: dict, lang: str, theme: str, facts: dict) -> str:
             rtl,
         )
     )
-    for k, line in enumerate(wrap(tag, 78 if not rtl else 66)):
+    for k, line in enumerate(fit(tag, 78 if not rtl else 66, 2)):
         body.append(text(ax, 212 + k * 30, line, c["ink"], 22, 400, side, rtl))
     body.append(text(ax, 276, T["chips"], c["mute"], 16, 400, side, rtl))
     return svg(w, h, f"{spec['repo']}: {tag}", body)
@@ -241,7 +249,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         label = (
             T["cards"][i].format(**spec["vars"](facts, lang)) if "vars" in spec else T["cards"][i]
         )
-        for k, line in enumerate(wrap(label, 30 if not rtl else 26)[:4]):
+        for k, line in enumerate(fit(label, 30 if not rtl else 26, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     v = spec["vars"](facts, lang) if "vars" in spec else {}
     alt = "; ".join(f"{n} {lbl.format(**v)}" for n, lbl in zip(shown, T["cards"], strict=True))
@@ -422,65 +430,65 @@ SPEC = {
     "text": {
         "en": dict(
             title="Grounding doesn't pay",
-            tag="In this pilot a domain spec in the prompt yields {c7} clusters per 1k input tokens; repeated sampling yields {c1}.",
+            tag="{c7} clusters per 1k input tokens with a domain spec in the prompt, {c1} with repeated sampling (English encoder, agglomerative clustering).",
             chips="per 1k input tokens  ·  judge-free scoring  ·  180 frozen records  ·  sealed SHA-256 chain",
             cards=[
-                "more input tokens for C7 (domain spec) than for C1 (repeated sampling): {t7} against {t1}",
-                "more clusters for C7 than for C1, English encoder: {k7} against {k1}; the ceiling is {ceilx}",
+                "input tokens of C7 (domain spec) against C1 (repeated sampling)",
+                "clusters of C7 against C1, English encoder: {k7} and {k1}; ceiling {ceilx}",
                 "clusters per 1k input tokens for C7, last of the three arms (C1 {c1}, C2 {c2})",
-                "best case for C7: unlimited cache reuse, 0.10x read, English encoder; C2 stays ahead at {c2}",
+                "best case for C7 (cached spec, English encoder), still below C2 at {c2}",
             ],
             chart_title="Clusters per 1k input tokens, by arm (agglomerative clustering)",
             note="One model (Grok-4.20), two creative queries, {n} ideas per arm. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 is last again.",
         ),
         "pt-BR": dict(
             title="Ancorar não compensa",
-            tag="Neste piloto, uma especificação de domínio no prompt rende {c7} grupos por 1k tokens de entrada; a amostragem repetida rende {c1}.",
+            tag="{c7} grupos por 1k tokens de entrada com uma especificação de domínio no prompt, {c1} com amostragem repetida (codificador inglês, aglomerativo).",
             chips="por 1k tokens de entrada  ·  pontuação sem juiz  ·  180 registros congelados  ·  cadeia SHA-256 selada",
             cards=[
-                "mais tokens de entrada no C7 (especificação) que no C1 (amostragem repetida): {t7} contra {t1}",
-                "mais grupos no C7 que no C1, codificador inglês: {k7} contra {k1}; o teto é {ceilx}",
-                "grupos por 1k tokens de entrada no C7, o último dos três braços (C1 {c1}, C2 {c2})",
-                "melhor caso do C7: cache sem limite de reuso, leitura a 0,10x, codificador inglês; C2 segue à frente: {c2}",
+                "tokens de entrada do C7 (especificação) contra o C1 (amostragem repetida)",
+                "grupos do C7 contra o C1, codificador inglês: {k7} e {k1}; teto {ceilx}",
+                "grupos por 1k tokens de entrada no C7, o último (C1 {c1}, C2 {c2})",
+                "melhor caso do C7 (com cache, codificador inglês), abaixo do C2: {c2}",
             ],
             chart_title="Grupos por 1k tokens de entrada, por braço (agrupamento aglomerativo)",
             note="Um modelo (Grok-4.20), duas consultas criativas, {n} ideias por braço. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; o C7 fica em último de novo.",
         ),
         "es": dict(
             title="Anclar no compensa",
-            tag="En este piloto, una especificación de dominio en el prompt rinde {c7} grupos por 1k tokens de entrada; el muestreo repetido, {c1}.",
+            tag="{c7} grupos por 1k tokens de entrada con una especificación de dominio en el prompt, {c1} con muestreo repetido (codificador inglés, aglomerativo).",
             chips="por 1k tokens de entrada  ·  puntuación sin juez  ·  180 registros congelados  ·  cadena SHA-256 sellada",
             cards=[
-                "más tokens de entrada en C7 (especificación) que en C1 (muestreo repetido): {t7} frente a {t1}",
-                "más grupos en C7 que en C1, codificador inglés: {k7} frente a {k1}; el techo es {ceilx}",
-                "grupos por 1k tokens de entrada en C7, el último de los tres brazos (C1 {c1}, C2 {c2})",
-                "mejor caso de C7: caché sin límite, lectura a 0,10x, codificador inglés; C2 sigue delante: {c2}",
+                "tokens de entrada de C7 (especificación) frente a C1 (muestreo repetido)",
+                "grupos de C7 frente a C1, codificador inglés: {k7} y {k1}; techo {ceilx}",
+                "grupos por 1k tokens de entrada en C7, el último (C1 {c1}, C2 {c2})",
+                "mejor caso de C7 (con caché, codificador inglés), por debajo de C2: {c2}",
             ],
             chart_title="Grupos por 1k tokens de entrada, por brazo (agrupamiento aglomerativo)",
             note="Un modelo (Grok-4.20), dos consultas creativas, {n} ideas por brazo. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 queda último otra vez.",
         ),
         "it": dict(
             title="Ancorare non conviene",
-            tag="In questo pilota, una specifica di dominio nel prompt rende {c7} gruppi per 1k token di input; il campionamento ripetuto, {c1}.",
+            tag="{c7} gruppi per 1k token di input con una specifica di dominio nel prompt, {c1} con campionamento ripetuto (codificatore inglese, agglomerativo).",
             chips="ogni 1k token di input  ·  punteggio senza giudice  ·  180 record congelati  ·  catena SHA-256 sigillata",
             cards=[
-                "più token di input in C7 (specifica) che in C1 (campionamento ripetuto): {t7} contro {t1}",
-                "più gruppi in C7 che in C1, codificatore inglese: {k7} contro {k1}; il tetto è {ceilx}",
-                "gruppi ogni 1k token di input in C7, l'ultimo dei tre bracci (C1 {c1}, C2 {c2})",
-                "caso migliore di C7: cache senza limite, lettura a 0,10x, codificatore inglese; C2 resta avanti: {c2}",
+                "token di input di C7 (specifica) rispetto a C1 (campionamento ripetuto)",
+                "gruppi di C7 rispetto a C1, codificatore inglese: {k7} e {k1}; tetto {ceilx}",
+                "gruppi ogni 1k token di input in C7, l'ultimo (C1 {c1}, C2 {c2})",
+                "caso migliore di C7 (con cache, codificatore inglese), sotto C2: {c2}",
             ],
             chart_title="Gruppi ogni 1k token di input, per braccio (clustering agglomerativo)",
             note="Un modello (Grok-4.20), due richieste creative, {n} idee per braccio. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 è di nuovo ultimo.",
         ),
         "he": dict(
             title="עיגון לא משתלם",
-            tag="בפיילוט הזה מפרט תחומי בפרומפט מניב {c7} אשכולות לכל 1,000 אסימוני קלט; דגימה חוזרת מניבה {c1}.",
+            tag="{c7} אשכולות לכל 1,000 אסימוני קלט עם מפרט תחומי בפרומפט, {c1} בדגימה חוזרת (מקודד אנגלי, אשכול אגלומרטיבי).",
             chips="לכל 1,000 אסימוני קלט  ·  ניקוד ללא שופט  ·  180 רשומות קפואות  ·  שרשרת SHA-256 חתומה",
             cards=[
-                "יותר אסימוני קלט ב-C7 (מפרט) מאשר ב-C1 (דגימה חוזרת): {t7} מול {t1}",
-                "יותר אשכולות ב-C7 מאשר ב-C1, מקודד אנגלי: {k7} מול {k1}; התקרה היא {ceilx}",
-                "אשכולות לכל 1,000 אסימוני קלט ב-C7, האחרונה בין שלוש הזרועות; ב-C1 {c1} וב-C2 {c2}",
-                "המקרה הטוב של C7: מטמון ללא הגבלה, קריאה ב-\u20660.10x\u2069, מקודד אנגלי; C2 נשאר מקדימה: {c2}",
+                "אסימוני הקלט של C7 (מפרט) מול C1 (דגימה חוזרת)",
+                "אשכולות C7 מול C1, מקודד אנגלי: {k7} ו-{k1}; תקרה {ceilx}",
+                "אשכולות לכל 1,000 אסימוני קלט ב-C7, האחרונה (C1 {c1})",
+                "המקרה הטוב של C7 (עם מטמון), מתחת ל-C2: {c2}",
             ],
             chart_title="אשכולות לכל 1,000 אסימוני קלט, לפי זרוע (אשכול אגלומרטיבי)",
             note="מודל אחד (Grok-4.20), שתי שאילתות יצירתיות, {n} רעיונות לכל זרוע. HDBSCAN: C1 {h1}, C2 {h2}, C7 {h7}; C7 שוב אחרונה.",
@@ -533,7 +541,8 @@ SPEC = {
 }
 
 
-def _fill_notes(facts: dict) -> None:
+def fill_notes(facts: dict) -> None:
+    """Put the numbers into the footnote of the chart; every caller of ``write_all`` needs it."""
     for lang, t in SPEC["text"].items():
         SPEC["chart"].setdefault("note", {})[lang] = t["note"].format(**_vars(facts, lang))
 
@@ -541,7 +550,7 @@ def _fill_notes(facts: dict) -> None:
 def main() -> None:
     """Write ``facts.json`` and every SVG next to this file."""
     facts = measure()
-    _fill_notes(facts)
+    fill_notes(facts)
     (OUT / "facts.json").write_text(json.dumps(facts, indent=2) + "\n", encoding="utf-8")
     names = write_all(SPEC, OUT, facts)
     print(f"{len(names)} images + facts.json")

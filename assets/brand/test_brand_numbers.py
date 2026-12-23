@@ -175,7 +175,9 @@ def test_committed_facts_are_current() -> None:
 def test_committed_images_match_the_generator() -> None:
     """Every committed SVG is byte-identical to what ``make_brand.py`` draws from the data."""
     with tempfile.TemporaryDirectory() as tmp:
-        names = make_brand.write_all(make_brand.SPEC, Path(tmp), make_brand.measure())
+        facts = make_brand.measure()
+        make_brand.fill_notes(facts)
+        names = make_brand.write_all(make_brand.SPEC, Path(tmp), facts)
         assert sorted(names) == sorted(p.name for p in HERE.glob("*.svg"))
         for name in names:
             assert (HERE / name).read_bytes() == (Path(tmp) / name).read_bytes(), name
