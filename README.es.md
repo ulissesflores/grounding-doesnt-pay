@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="En este piloto, una especificación de dominio en el prompt rinde el menor número de grupos por token de entrada: 1,263, frente a 5,263 del muestreo repetido y 7,601 de las personas de estilo." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="1,263 grupos por 1k tokens de entrada con una especificación de dominio en el prompt, 5,263 con muestreo repetido (codificador inglés, aglomerativo)." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -17,11 +17,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** En un piloto congelado (un modelo, dos consultas creativas, 180 ideas por brazo), poner una especificación de dominio en el prompt costó **6,8x** los tokens de entrada del muestreo repetido simple y rindió **1,63x** los grupos con el codificador en inglés (161 frente a 99). Por cada 1k tokens de entrada son **1,263** grupos, frente a **5,263** del muestreo repetido y **7,601** de una persona de estilo. El anclaje añade grupos; no los paga.
+> **Hallazgo.** En un piloto congelado (un modelo, dos consultas creativas; codificador en inglés, agrupamiento aglomerativo), poner una especificación de dominio en el prompt costó **6,8x** los tokens de entrada del muestreo repetido simple y rindió **1,263** grupos por cada 1k tokens de entrada, frente a **5,263**. Con el mismo número de ideas, la especificación dio más grupos con uno de los dos algoritmos de agrupamiento, y esa ganancia no cubrió el coste. La persona de estilo, la caché y el segundo algoritmo están en [Resultados](#resultados).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="6,8x tokens de entrada; 1,63x grupos con el codificador en inglés, 161 frente a 99, techo de 1,8x; 1,263 grupos por 1k tokens de entrada en C7, el último de los tres brazos; 5,425, el mejor caso de C7 con caché reutilizada sin límite y lectura a 0,10x (codificador inglés), aún por debajo de los 7,601 de C2." src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="6,8x tokens de entrada; 1,63x grupos con el codificador en inglés, 161 frente a 99, techo de 1,8x; 1,263 grupos por 1k tokens de entrada en C7, el último de los tres brazos; 5,425, el mejor caso de C7 con caché reutilizada sin límite y lectura a 0,10x (agrupamiento aglomerativo, codificador inglés), aún por debajo de los 7,601 de C2." src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Artículo: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (en inglés, primera edición, julio de 2026; una segunda edición está en preparación), *Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity*. Cita el DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129).
@@ -29,8 +29,8 @@ Artículo: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (en inglé
 ## Qué aporta
 
 1. **Una contabilidad por token de una especificación de dominio en el contexto.** Los tres brazos reciben el mismo número de ideas, así que la diferencia de coste queda a la vista: C7 lee 127.470 tokens de entrada, C1 lee 18.810.
-2. **Dos algoritmos de agrupamiento y dos codificadores, lado a lado.** El orden de los brazos cambia con el algoritmo; la posición de C7 frente al muestreo repetido no cambia.
-3. **Un paquete que cualquiera comprueba sin conexión.** Los 180 registros de generación están sellados con SHA-256; los números del artículo se comprueban contra las puntuaciones congeladas y las figuras se redibujan en pocos segundos, y las propias puntuaciones pueden rederivarse con la Vía 2, más pesada.
+2. **Dos algoritmos de agrupamiento y dos codificadores, lado a lado.** El orden de los brazos cambia con el algoritmo; en grupos por token de entrada sin caché, C7 queda por debajo del muestreo repetido con los dos.
+3. **Un paquete que cualquiera puede comprobar sin conexión.** Los 180 registros de generación están sellados con SHA-256; se comprueban números seleccionados del artículo contra las puntuaciones congeladas y las figuras se redibujan en pocos segundos, y las propias puntuaciones pueden rederivarse con la Vía 2, más pesada.
 
 ## De un vistazo
 
@@ -47,7 +47,7 @@ Artículo: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (en inglé
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Terminal: la comprobación de integridad imprime CHAIN INTACT y las pruebas de números imprimen 16/16 passed." src="assets/demo/verify-light.gif" width="100%">
+  <img alt="Terminal: la comprobación de integridad imprime CHAIN INTACT y las pruebas de números imprimen 20/20 passed." src="assets/demo/verify-light.gif" width="100%">
 </picture>
 
 ## Inicio rápido
@@ -65,7 +65,7 @@ CHAIN INTACT
 20/20 passed
 ```
 
-`run_all.py` verifica la cadena de integridad, comprueba cada número del artículo en `tests/test_paper_numbers.py` contra los datos congelados y redibuja las dos figuras del artículo (sus bytes varían entre versiones de matplotlib; quedan fuera del sello). La Vía 2 reincrusta y reagrupa los registros congelados y exige las dependencias pesadas: `pip install -r requirements.txt -r requirements-full.txt` y `python run_all.py --with-rescore`. Compara solo los recuentos de grupos de la línea base; no es una comprobación bit a bit. Véase [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+`run_all.py` verifica la cadena de integridad, comprueba números seleccionados del artículo en `tests/test_paper_numbers.py` contra los datos congelados y redibuja las dos figuras del artículo (sus bytes varían entre versiones de matplotlib; quedan fuera del sello). La Vía 2 recalcula los embeddings y vuelve a agrupar los registros congelados y exige las dependencias pesadas: `pip install -r requirements.txt -r requirements-full.txt` y `python run_all.py --with-rescore`. Compara solo los recuentos de grupos de la línea base; no es una comprobación bit a bit. Véase [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Resultados
 
@@ -83,16 +83,16 @@ CHAIN INTACT
 Lo que sustentan los datos congelados, con cifras seleccionadas comprobadas en `tests/test_paper_numbers.py` o en `assets/brand/test_brand_numbers.py`:
 
 - **Por token, C7 pierde ante el muestreo repetido en todas las comparaciones sin caché.** Cuatro puntuaciones (dos algoritmos, dos codificadores) por tres unidades de presupuesto (tokens de entrada, tokens totales, US$): C7 queda por debajo de C1 en 12 de 12 y nunca primero. Es el último de los tres brazos en 11; la excepción es HDBSCAN con el codificador en inglés por US$, donde C7 (50,6 grupos por US$) queda apenas por encima de C2 (49,5), y C2 tiene solo 2 grupos allí.
-- **Por idea, la ganancia es real, pero estrecha.** En la vista aglomerativa con el codificador en inglés, C7 tiene 161 grupos en 180 ideas frente a 99 de C1: +0,344 por idea, y el techo que 180 ideas imponen sobre los 99 grupos de C1 es 1,8x (el codificador multilingüe da 141 frente a 66, 2,14x, y un techo de 2,73x; la razón de 6,8x en tokens es mayor que ambas). El artículo informa medias de bootstrap de +0,19 (intervalo de 0,13 a 0,26) y +0,26 con el codificador multilingüe; el remuestreo reduce un recuento de grupos distintos, así que esas medias y el déficit por token de -2,89 frente a los -4,00 observados, quedan más cerca de cero que los recuentos, y sus intervalos no contienen las diferencias observadas. Lee la dirección, no la anchura. Con el codificador en inglés, el resultado registrado de HDBSCAN invierte la ganancia (9 grupos frente a 11); con los acentos plegados C7 tiene 13 frente a 11 y el contraste es indistinguible de cero (véase [`ERRATA.md`](ERRATA.md)). En el agrupamiento aglomerativo, la diferencia registrada frente a la persona de estilo C2 es +0,045 con un intervalo que incluye el cero.
-- **La caché estrecha la brecha, pero con agrupamiento aglomerativo C7 no alcanza a la persona de estilo.** Con una especificación en caché una vez (escrita a 1,25x, leída a 0,10x o 0,16x), C7 queda por debajo de C2 con cualquier número de usos totales, con los dos precios de lectura y los dos codificadores, en el agrupamiento aglomerativo (mejor caso de 5,425 frente a 7,601 con el codificador en inglés). Eso no vale en HDBSCAN con el codificador en inglés: C2 tiene solo 2 grupos allí, y C7 lo supera con 3 usos totales (2 con la puntuación con acentos plegados de [`ERRATA.md`](ERRATA.md)). Frente al muestreo repetido, depende del codificador y del precio de lectura. Codificador en inglés, el cálculo del artículo: C7 supera a C1 solo tras unos 137 usos totales idénticos con lectura a 0,10x (límite de 5,425 frente a 5,263), y nunca a la tarifa de 0,16x que se indica para el modelo (límite de 4,448). Codificador multilingüe: tras unos 12 usos totales a 0,10x y unos 30 a 0,16x (unos 9 y 15 con la puntuación con acentos plegados). En el piloto, las 60 llamadas de C7 usaron 53 identidades de origen, así que una especificación se usó 1,1 veces de media. Estas cifras son ilustrativas, derivadas de los tokens registrados, no de una factura. El resumen del artículo dice "cualquier régimen de caché de prompt"; su sección 5 trae las excepciones del codificador en inglés, y esta página y [`ERRATA.md`](ERRATA.md) traen los casos multilingüe y HDBSCAN.
+- **Por idea, la ganancia es real, pero estrecha.** En la vista aglomerativa con el codificador en inglés, C7 tiene 161 grupos en 180 ideas frente a 99 de C1: +0,344 por idea, y el techo que 180 ideas imponen sobre los 99 grupos de C1 es 1,8x (el codificador multilingüe da 141 frente a 66, 2,14x, y un techo de 2,73x; la razón de 6,8x en tokens es mayor que ambas). El artículo informa medias de bootstrap de +0,19 (intervalo de 0,13 a 0,26) y +0,26 con el codificador multilingüe; el remuestreo reduce un recuento de grupos distintos, así que esas medias, y el déficit por 1k tokens de entrada de -2,89 frente a los -4,00 observados, quedan más cerca de cero que los recuentos, y sus intervalos no contienen las diferencias observadas. Lee la dirección, no la anchura. Con el codificador en inglés, el resultado registrado de HDBSCAN invierte la ganancia (9 grupos frente a 11); con la comparación sin tildes C7 tiene 13 frente a 11 y el contraste es indistinguible de cero (véase [`ERRATA.md`](ERRATA.md)). En el agrupamiento aglomerativo, con el codificador en inglés, la diferencia media de bootstrap registrada frente a la persona de estilo C2 es +0,045 con un intervalo que incluye el cero.
+- **La caché estrecha la brecha, pero con agrupamiento aglomerativo C7 no alcanza a la persona de estilo.** Con una especificación en caché una vez (escrita a 1,25x, leída a 0,10x o 0,16x), C7 queda por debajo de C2 con cualquier número de usos totales, con los dos precios de lectura y los dos codificadores, en el agrupamiento aglomerativo (mejor caso de 5,425 frente a 7,601 con el codificador en inglés). Eso no vale en HDBSCAN con el codificador en inglés: C2 tiene solo 2 grupos allí, y C7 lo supera con 3 usos totales (2 con la puntuación de la comparación sin tildes de [`ERRATA.md`](ERRATA.md)). Frente al muestreo repetido, depende del codificador y del precio de lectura. Codificador en inglés, el cálculo del artículo: C7 supera a C1 solo tras unos 137 usos totales idénticos con lectura a 0,10x (límite de 5,425 frente a 5,263), y nunca a la tarifa de 0,16x que se indica para el modelo (límite de 4,448). Codificador multilingüe: tras unos 12 usos totales a 0,10x y unos 30 a 0,16x (unos 9 y 15 con la puntuación de la comparación sin tildes). En el piloto, las 60 llamadas de C7 usaron 53 identidades de origen, así que una especificación se usó 1,1 veces de media. Estas cifras son ilustrativas, derivadas de los tokens registrados, no de una factura. El resumen del artículo dice "cualquier régimen de caché de prompt"; su sección 5 trae las excepciones del codificador en inglés, y esta página y [`ERRATA.md`](ERRATA.md) traen los casos multilingüe y HDBSCAN.
 
 ## Qué se afirma y qué no
 
 - **Afirmado.** En este piloto, con el mismo número de ideas, la especificación de dominio rinde menos grupos por token de entrada sin caché que el muestreo repetido, con los dos algoritmos, los dos codificadores y las tres unidades de presupuesto. Rinde más grupos por idea en la vista aglomerativa y, con una caché muy reutilizada, puede superar al muestreo repetido por token, pero no a la persona de estilo con agrupamiento aglomerativo.
 - **Acotado.** *Qué* brazo barato queda primero depende del algoritmo (C2 en el aglomerativo, C1 en HDBSCAN). El registro pedía un orden de los brazos que valiera con los dos algoritmos; ese criterio falló (`ordering.invariant` es `false` en `data/pilot_scores.json`). Lo que queda es la afirmación más estrecha de arriba.
 - **"Token-matched" significa normalizado.** Los brazos tienen el mismo número de ideas y presupuestos de entrada distintos; nadie dio a C1 las muestras extra que comprarían los 127.470 tokens de C7. El resultado es un rendimiento por token, no un experimento de presupuesto igual.
-- **El tratamiento es un paquete.** C7-proxy cambia a la vez el texto de dominio, la longitud del prompt, el modo y la persona, y usa 53 identidades de origen distintas frente a 39 de C2 y 1 de C1. Los diez dominios son todos de construcción y diseño (arquitectura, ingeniería civil y estructural, urbanismo, interiores, paisajismo, acústica, iluminación y ventilación, fachadas). No aísla el "anclaje" y es un proxy en el contexto, no recuperación. La recuperación dirigida no se probó.
-- **No se afirma.** Que el anclaje sea inútil en cualquier métrica; que el resultado valga más allá de Grok-4.20, dos consultas creativas y un marco de especificación; que un recuento de grupos mida creatividad o calidad (no hay ancla humana ni de novedad); que las puntuaciones estén libres del codificador y de los umbrales, que cambian el orden de los brazos y el ranking de distancia del coseno.
+- **El tratamiento es un paquete.** C7-proxy cambia a la vez el texto de dominio, la longitud del prompt, el modo y la persona, y usa 53 identidades de origen distintas frente a 39 de C2 y 1 de C1. Los diez dominios son todos de construcción y diseño (arquitectura, ingeniería civil y estructural, urbanismo, interiores, paisajismo, construcción sostenible, acústica, iluminación y ventilación, fachadas). No aísla el "anclaje" y es un proxy en el contexto, no recuperación. La recuperación dirigida no se probó.
+- **No se afirma.** Que el anclaje sea inútil en cualquier métrica; que el resultado valga más allá de Grok-4.20, dos consultas creativas y un marco de especificación; que un recuento de grupos mida creatividad o calidad (no hay ancla humana ni de novedad); que las puntuaciones no dependan del algoritmo de agrupamiento ni del codificador: el primero cambia el orden de los brazos, el segundo cambia el ranking de distancia del coseno. No se hizo un barrido de los umbrales de agrupamiento.
 
 ## Integridad
 
@@ -106,12 +106,12 @@ El sello **no** cubre el README, `REPRODUCIBILITY.md`, las figuras, los metadato
 data/           piloto congelado: registros, puntuaciones, post hoc, registro, reevaluaciones de robustez
 code/           el arnés (el script de generación es evidencia del método, no ejecutable aquí)
 scripts/        figuras, reevaluación y el sello (build_chain.py, verify_chain.py)
-tests/          cada número del artículo contra los datos congelados (solo biblioteca estándar)
+tests/          números seleccionados del artículo (solo biblioteca estándar) y las pruebas de la comparación sin tildes
 assets/brand/   imágenes del README, dibujadas a partir de data/pilot_scores.json, y sus pruebas
 assets/demo/    las grabaciones de terminal (guiones vhs y GIF)
 docs/paper/     el artículo publicado (PDF y DOCX)
 docs/adr/       decisiones
-runs/           el registro de la ejecución sellada
+runs/           manifiestos de las ejecuciones, copias de la cadena y checksums (fuera del sello)
 ```
 
 ## Autoría
@@ -124,7 +124,8 @@ runs/           el registro de la ejecución sellada
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com) ·
+[Página de este repositorio](https://ulissesflores.com/es/repositorios/grounding-doesnt-pay)
 [![Lattes](https://img.shields.io/badge/Lattes%20CV-CNPq-0a7d3c)](http://lattes.cnpq.br/6905246706890561)
 
 ## Cita
@@ -149,4 +150,4 @@ Código fuente bajo **Apache-2.0** ([`LICENSE`](LICENSE)); texto y figuras del a
 
 ## Nota de corrección
 
-**2026-12-22.** El filtro registrado comparaba palabras con tilde contra una lista sin tildes. Con las tildes plegadas el veredicto se mantiene, pero los usos totales para que C7 supere al muestreo repetido bajan de unos 137 a 67, y los clusters de C7 suben (161→166; HDBSCAN 9→13). Dos afirmaciones sobre C7 quedan limitadas. Véase [`ERRATA.md`](ERRATA.md).
+**2026-12-22.** El filtro registrado comparaba palabras con tilde contra una lista sin tildes. En la comparación sin tildes el veredicto se mantiene; los usos totales para que C7 supere al muestreo repetido (codificador inglés, aglomerativo, lectura a 0,10x) bajan de unos 137 a unos 67, y los grupos de C7 suben (161→166; HDBSCAN 9→13). Véase [`ERRATA.md`](ERRATA.md).

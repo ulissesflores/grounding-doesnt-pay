@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="In this pilot a domain spec in the prompt yields the fewest clusters per input token: 1.263 against 5.263 for repeated sampling and 7.601 for style personas." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="1.263 clusters per 1k input tokens with a domain spec in the prompt, 5.263 with repeated sampling (English encoder, agglomerative clustering)." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -17,11 +17,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** In a frozen pilot (one model, two creative queries, 180 ideas per arm), putting a domain specification in the prompt cost **6.8x** the input tokens of plain repeated sampling and bought **1.63x** the clusters with the English encoder (161 against 99). Per 1k input tokens that is **1.263** clusters, against **5.263** for repeated sampling and **7.601** for a style persona. Grounding adds clusters; it does not pay for them.
+> **Finding.** In a frozen pilot (one model, two creative queries; English encoder, agglomerative clustering), putting a domain specification in the prompt cost **6.8x** the input tokens of plain repeated sampling and yielded **1.263** clusters per 1k input tokens against **5.263**. At equal numbers of ideas the specification gave more clusters under one of the two clustering algorithms, and that gain did not cover its cost. The style persona, caching and the second algorithm are in [Results](#results).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="6.8x input tokens; 1.63x clusters with the English encoder, 161 against 99, ceiling 1.8x; 1.263 clusters per 1k input tokens for C7, last of three arms; 5.425, the best case for C7 with an unlimited cache at a 0.10x read price (English encoder), still below C2's 7.601." src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="6.8x input tokens; 1.63x clusters with the English encoder, 161 against 99, ceiling 1.8x; 1.263 clusters per 1k input tokens for C7, last of three arms; 5.425, the best case for C7 with an unlimited cache at a 0.10x read price (agglomerative clustering, English encoder), still below C2's 7.601." src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Paper: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (English, first edition, July 2026; a second edition is in preparation), *Grounding Doesn't Pay: A Token-Matched Negative Result on Creative Diversity*. Cite the DOI [`10.5281/zenodo.21445129`](https://doi.org/10.5281/zenodo.21445129).
@@ -29,8 +29,8 @@ Paper: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (English, firs
 ## What this contributes
 
 1. **A per-token accounting of an in-context domain specification.** The three arms get the same number of ideas, so the cost difference is visible: C7 reads 127,470 input tokens, C1 reads 18,810.
-2. **Two clustering algorithms and two encoders, reported side by side.** The order of the arms changes with the algorithm; the position of C7 against repeated sampling does not.
-3. **A package anyone can check offline.** The 180 generation records are sealed with SHA-256; the paper numbers are checked against the frozen scores and the figures redrawn in a few seconds, and the scores themselves can be re-derived with the heavier Track 2.
+2. **Two clustering algorithms and two encoders, reported side by side.** The order of the arms changes with the algorithm; in clusters per uncached input token, C7 stays below repeated sampling under both.
+3. **A package anyone can check offline.** The 180 generation records are sealed with SHA-256; selected paper numbers are checked against the frozen scores and the figures redrawn in a few seconds, and the scores themselves can be re-derived with the heavier Track 2.
 
 ## At a glance
 
@@ -47,7 +47,7 @@ Paper: [`docs/paper/paper-final.pdf`](docs/paper/paper-final.pdf) (English, firs
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Terminal: the integrity check prints CHAIN INTACT and the number tests print 16/16 passed." src="assets/demo/verify-light.gif" width="100%">
+  <img alt="Terminal: the integrity check prints CHAIN INTACT and the number tests print 20/20 passed." src="assets/demo/verify-light.gif" width="100%">
 </picture>
 
 ## Quick start
@@ -65,7 +65,7 @@ CHAIN INTACT
 20/20 passed
 ```
 
-`run_all.py` verifies the integrity chain, asserts every paper number in `tests/test_paper_numbers.py` against the frozen data, and redraws the two paper figures (their bytes differ across matplotlib versions; they sit outside the seal). Track 2 re-embeds and re-clusters the frozen records and needs the heavy dependencies: `pip install -r requirements.txt -r requirements-full.txt` and `python run_all.py --with-rescore`. It compares the baseline cluster counts only; it is not a bit-for-bit check. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+`run_all.py` verifies the integrity chain, checks selected paper numbers in `tests/test_paper_numbers.py` against the frozen data, and redraws the two paper figures (their bytes differ across matplotlib versions; they sit outside the seal). Track 2 re-embeds and re-clusters the frozen records and needs the heavy dependencies: `pip install -r requirements.txt -r requirements-full.txt` and `python run_all.py --with-rescore`. It compares the baseline cluster counts only; it is not a bit-for-bit check. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Results
 
@@ -83,7 +83,7 @@ CHAIN INTACT
 What the frozen data support, with selected figures checked in `tests/test_paper_numbers.py` or `assets/brand/test_brand_numbers.py`:
 
 - **Per token, C7 loses to repeated sampling in every uncached comparison.** Four scorings (two algorithms, two encoders) by three budget units (input tokens, total tokens, US$): C7 is below C1 in 12 of 12 and never first. It is last of the three arms in 11; the exception is HDBSCAN with the English encoder per US$, where C7 (50.6 clusters per US$) is just above C2 (49.5), and C2 has only 2 clusters there.
-- **Per idea, the gain is real but narrow.** On the agglomerative view with the English encoder C7 has 161 clusters over 180 ideas against 99 for C1: +0.344 per idea, and the ceiling that 180 ideas set over C1's 99 clusters is 1.8x (the multilingual encoder gives 141 against 66, 2.14x, and a ceiling of 2.73x; the 6.8x token ratio is larger than both). The paper reports bootstrap means of +0.19 (interval 0.13 to 0.26) and +0.26 with the multilingual encoder; resampling lowers a distinct-cluster count, so those means, and the per-token deficit of -2.89 against the observed -4.00, sit closer to zero than the counts do, and their intervals do not contain the observed differences. Read the direction, not the width. With the English encoder, the registered HDBSCAN result reverses the gain (9 clusters against 11); with accent folding C7 has 13 against 11 and the contrast is indistinguishable from zero (see [`ERRATA.md`](ERRATA.md)). Under agglomerative clustering, the registered difference against the style persona C2 is +0.045 with an interval that includes zero.
+- **Per idea, the gain is real but narrow.** On the agglomerative view with the English encoder C7 has 161 clusters over 180 ideas against 99 for C1: +0.344 per idea, and the ceiling that 180 ideas set over C1's 99 clusters is 1.8x (the multilingual encoder gives 141 against 66, 2.14x, and a ceiling of 2.73x; the 6.8x token ratio is larger than both). The paper reports bootstrap means of +0.19 (interval 0.13 to 0.26) and +0.26 with the multilingual encoder; resampling lowers a distinct-cluster count, so those means, and the deficit per 1k input tokens of -2.89 against the observed -4.00, sit closer to zero than the counts do, and their intervals do not contain the observed differences. Read the direction, not the width. With the English encoder, the registered HDBSCAN result reverses the gain (9 clusters against 11); with accent folding C7 has 13 against 11 and the contrast is indistinguishable from zero (see [`ERRATA.md`](ERRATA.md)). Under agglomerative clustering, with the English encoder the registered bootstrap mean difference against the style persona C2 is +0.045 with an interval that includes zero.
 - **Caching narrows the gap, but under agglomerative clustering C7 does not reach the style persona.** With a spec cached once (written at 1.25x, read back at 0.10x or 0.16x), C7 stays below C2 at any number of total uses, at both read prices and with both encoders, under agglomerative clustering (best case 5.425 against 7.601 with the English encoder). That does not hold under HDBSCAN with the English encoder: C2 has only 2 clusters there, and C7 passes it after 3 total uses (2 with the accent-folded scoring of [`ERRATA.md`](ERRATA.md)). Against repeated sampling it depends on the encoder and the read price. English encoder, the paper's calculation: C7 overtakes C1 only after about 137 identical total uses at a 0.10x read price (limit 5.425 against 5.263), and never at the 0.16x rate listed for the model (limit 4.448). Multilingual encoder: after about 12 total uses at 0.10x and about 30 at 0.16x (about 9 and 15 with the accent-folded scoring). In the pilot, the 60 calls of C7 drew on 53 source identities, so a spec was used 1.1 times on average. These figures are illustrative, derived from the logged tokens, not from a bill. The paper's abstract words this as "any prompt-caching regime"; its section 5 gives the English-encoder exceptions, and this page and [`ERRATA.md`](ERRATA.md) give the multilingual and HDBSCAN cases.
 
 ## What is and isn't claimed
@@ -91,8 +91,8 @@ What the frozen data support, with selected figures checked in `tests/test_paper
 - **Claimed.** In this pilot, at equal idea counts, the domain specification yields fewer clusters per uncached input token than repeated sampling, under both algorithms and both encoders and in all three budget units. It does yield more clusters per idea on the agglomerative view, and with a heavily reused cache it can overtake repeated sampling per token, though not the style persona under agglomerative clustering.
 - **Scoped.** *Which* cheap arm comes first depends on the algorithm (C2 under agglomerative, C1 under HDBSCAN). The registration asked for an ordering of the arms that holds under both algorithms; that criterion failed (`ordering.invariant` is `false` in `data/pilot_scores.json`). What survives is the narrower statement above.
 - **"Token-matched" means normalised.** The arms have equal idea counts and unequal input budgets; nobody gave C1 the extra samples that C7's 127,470 tokens would buy. The result is a yield per token, not an equal-budget experiment.
-- **The treatment is a bundle.** C7-proxy changes the domain text, the prompt length, the mode and the persona together, and draws on 53 distinct source identities against 39 for C2 and 1 for C1. The ten domains are all building and design fields (architecture, civil and structural engineering, urbanism, interiors, landscaping, acoustics, lighting and ventilation, facades). It does not isolate "grounding", and it is an in-context proxy, not retrieval. Targeted retrieval was not tested.
-- **Not claimed.** That grounding is useless on any metric; that the result holds beyond Grok-4.20, two creative queries and one specification framework; that a cluster count measures creativity or quality (no human or novelty anchor); that the scores are free of the encoder and thresholds, which change the order of the arms and the cosine-distance ranking.
+- **The treatment is a bundle.** C7-proxy changes the domain text, the prompt length, the mode and the persona together, and draws on 53 distinct source identities against 39 for C2 and 1 for C1. The ten domains are all building and design fields (architecture, civil and structural engineering, urbanism, interiors, landscaping, sustainable construction, acoustics, lighting and ventilation, facades). It does not isolate "grounding", and it is an in-context proxy, not retrieval. Targeted retrieval was not tested.
+- **Not claimed.** That grounding is useless on any metric; that the result holds beyond Grok-4.20, two creative queries and one specification framework; that a cluster count measures creativity or quality (no human or novelty anchor); that the scores are free of the clustering algorithm and the encoder: the first changes the order of the arms, the second the cosine-distance ranking. No sweep of the clustering thresholds was run.
 
 ## Integrity
 
@@ -106,12 +106,12 @@ The seal does **not** cover the README, `REPRODUCIBILITY.md`, the figures, the c
 data/           frozen pilot: records, scores, post hoc, registration, robustness re-scores
 code/           the harness (generation script is evidence of method, not runnable here)
 scripts/        figures, re-scoring, and the seal (build_chain.py, verify_chain.py)
-tests/          every paper number against the frozen data (standard library only)
+tests/          selected paper numbers (standard library only) and the accent-folding tests
 assets/brand/   README pictures, drawn from data/pilot_scores.json, and their tests
 assets/demo/    the terminal recordings (vhs tapes and GIFs)
 docs/paper/     the published paper (PDF and DOCX)
 docs/adr/       decisions
-runs/           the sealed run record
+runs/           run manifests, chain snapshots and checksums (outside the seal)
 ```
 
 ## Author
@@ -124,7 +124,8 @@ runs/           the sealed run record
 </picture>
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com) ·
+[Repository page](https://ulissesflores.com/en/repositorios/grounding-doesnt-pay)
 [![Lattes](https://img.shields.io/badge/Lattes%20CV-CNPq-0a7d3c)](http://lattes.cnpq.br/6905246706890561)
 
 ## Citation
@@ -149,4 +150,4 @@ Source code under **Apache-2.0** ([`LICENSE`](LICENSE)); paper text and figures 
 
 ## Correction note
 
-**2026-12-22.** The registered filter compared accented words against an unaccented stop list. With accent folding the verdict holds, but total uses for C7 to overtake repeated sampling fall from about 137 to about 67, and C7 clusters rise (161→166; HDBSCAN 9→13). Two claims about C7 are also narrowed. See [`ERRATA.md`](ERRATA.md).
+**2026-12-22.** The registered filter compared accented words against an unaccented stop list. With accent folding the verdict holds; total uses for C7 to overtake repeated sampling (English encoder, agglomerative clustering, 0.10x read) fall from about 137 to about 67, and C7 clusters rise (161→166; HDBSCAN 9→13). See [`ERRATA.md`](ERRATA.md).

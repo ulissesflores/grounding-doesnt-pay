@@ -26,7 +26,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Verify the provenance chain (tamper-evidence)
         run: python scripts/verify_chain.py
-      - name: Check every paper number against the frozen data
+      - name: Check selected paper numbers against the frozen data
         run: python tests/test_paper_numbers.py
       - name: Regenerate figures from the locked scores
         run: python scripts/make_figures.py
