@@ -14,4 +14,4 @@ threadpoolctl==3.6.0
 
 # Pre-registered encoder (all-MiniLM-L6-v2). Heavier (pulls torch); the exact
 # numbers reproduce under it. Pin your torch build to your platform.
-sentence-transformers>=2.2,<4
+sentence-transformers>=2.2,<7
